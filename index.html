@@ -1,0 +1,2278 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="嵩達精密有限公司｜創立於 1980 年高雄楠梓，專營精密沖壓模座、自動化設備零件加工、CNC 精緻雕刻、客製化烘焙烙印模與出口棧板高功率印模。">
+  <title>嵩達精密有限公司｜精密模具・設備加工・CNC 客製烙印模</title>
+
+  <!-- Google Fonts：Inter 搭配 Noto Sans TC 繁體中文 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN 與深色模式設定 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans TC"', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['"Noto Sans TC"', 'Georgia', 'serif']
+          },
+          colors: {
+            brass: {
+              50: '#fbf8f1',
+              100: '#f5edd9',
+              200: '#e9d6ad',
+              300: '#dabb78',
+              400: '#ca9e4a',
+              500: '#b88635',
+              600: '#9c6a2a',
+              700: '#7c5124',
+              800: '#654222',
+              900: '#533720'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- 預防深淺色閃爍：於渲染前讀取儲存的主題偏好 -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('sd-theme');
+        if (saved === 'dark') {
+          document.documentElement.classList.add('dark');
+        } else if (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (err) {
+        /* 預覽環境若限制 localStorage，預設使用淺色模式 */
+      }
+    })();
+  </script>
+
+  <!-- 細微網格與動畫樣式補強 -->
+  <style>
+    html, body {
+      overflow-x: hidden;
+    }
+    .blueprint-grid {
+      background-image:
+        linear-gradient(to right, rgba(218, 187, 120, 0.12) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(218, 187, 120, 0.12) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    .light-grid {
+      background-image:
+        linear-gradient(to right, rgba(28, 25, 23, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(28, 25, 23, 0.045) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+    .dark .light-grid {
+      background-image:
+        linear-gradient(to right, rgba(245, 245, 244, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(245, 245, 244, 0.045) 1px, transparent 1px);
+    }
+    .fade-in-up {
+      animation: fadeInUp 0.55s ease-out both;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased bg-stone-50 text-stone-900 dark:bg-stone-950 dark:text-stone-100 transition-colors duration-300 selection:bg-brass-200 selection:text-stone-900">
+
+  <!-- ==================== 頂部固定導覽列 ==================== -->
+  <header class="sticky top-0 z-40 border-b border-stone-200/80 dark:border-stone-800/80 bg-stone-50/90 dark:bg-stone-950/90 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-4">
+      <!-- 品牌識別標誌 -->
+      <a href="#home" class="flex items-center gap-3 group focus:outline-none focus:ring-2 focus:ring-brass-400 rounded-xl pr-2">
+        <span class="w-9 h-9 rounded-xl bg-stone-900 dark:bg-brass-400 text-brass-300 dark:text-stone-950 flex items-center justify-center font-bold text-base shadow-sm transition-transform duration-300 group-hover:scale-105">
+          嵩
+        </span>
+        <span class="flex flex-col leading-tight">
+          <span class="text-sm sm:text-base font-semibold tracking-tight text-stone-900 dark:text-stone-50">嵩達精密有限公司</span>
+          <span class="text-[10px] tracking-widest uppercase text-stone-500 dark:text-stone-400 hidden sm:block">Songda Precision · Est. 1980</span>
+        </span>
+      </a>
+
+      <!-- 桌面版導覽連結 -->
+      <nav aria-label="主要導覽" class="hidden md:flex items-center gap-7 text-sm font-medium text-stone-600 dark:text-stone-400">
+        <a href="#home" class="hover:text-stone-900 dark:hover:text-stone-100 transition-colors py-2">關於我們</a>
+        <a href="#works" class="hover:text-stone-900 dark:hover:text-stone-100 transition-colors py-2">核心服務</a>
+        <a href="#gallery" class="hover:text-stone-900 dark:hover:text-stone-100 transition-colors py-2">成品實績</a>
+        <a href="#process" class="hover:text-stone-900 dark:hover:text-stone-100 transition-colors py-2">合作流程</a>
+        <a href="#contact" class="hover:text-stone-900 dark:hover:text-stone-100 transition-colors py-2">聯絡洽詢</a>
+      </nav>
+
+      <!-- 右側工具按鈕群 -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- 深淺色主題切換鈕 -->
+        <button
+          id="themeToggleBtn"
+          type="button"
+          aria-label="切換深淺色主題"
+          class="w-10 h-10 rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 text-stone-700 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800 flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-brass-400"
+        >
+          <!-- 太陽圖示（深色模式下顯示） -->
+          <svg class="hidden dark:block w-[18px] h-[18px]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="4"/>
+            <path stroke-linecap="round" d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <!-- 月亮圖示（淺色模式下顯示） -->
+          <svg class="block dark:hidden w-[18px] h-[18px]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/>
+          </svg>
+        </button>
+
+        <!-- 桌面版快速詢價按鈕 -->
+        <a
+          href="#contact"
+          class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-stone-900 dark:bg-stone-100 text-stone-50 dark:text-stone-900 text-xs font-medium hover:bg-stone-700 dark:hover:bg-stone-300 transition-colors shadow-sm"
+        >
+          <span>立即詢價</span>
+          <svg class="w-3.5 h-3.5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+          </svg>
+        </a>
+
+        <!-- 手機版漢堡選單按鈕 -->
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="開啟導覽選單"
+          aria-expanded="false"
+          aria-controls="mobileMenu"
+          class="md:hidden w-10 h-10 rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 text-stone-700 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800 flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-brass-400"
+        >
+          <svg id="menuIconOpen" class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+          <svg id="menuIconClose" class="hidden w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 手機版下拉導覽選單 -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-950">
+      <nav aria-label="手機版導覽" class="max-w-6xl mx-auto px-5 py-4 flex flex-col gap-1">
+        <a href="#home" class="mobile-nav-link py-3 px-4 rounded-xl text-base font-medium text-stone-700 dark:text-stone-300 hover:bg-stone-200/70 dark:hover:bg-stone-900 transition-colors">關於我們</a>
+        <a href="#works" class="mobile-nav-link py-3 px-4 rounded-xl text-base font-medium text-stone-700 dark:text-stone-300 hover:bg-stone-200/70 dark:hover:bg-stone-900 transition-colors">核心服務</a>
+        <a href="#gallery" class="mobile-nav-link py-3 px-4 rounded-xl text-base font-medium text-stone-700 dark:text-stone-300 hover:bg-stone-200/70 dark:hover:bg-stone-900 transition-colors">成品實績</a>
+        <a href="#process" class="mobile-nav-link py-3 px-4 rounded-xl text-base font-medium text-stone-700 dark:text-stone-300 hover:bg-stone-200/70 dark:hover:bg-stone-900 transition-colors">合作流程</a>
+        <a href="#contact" class="mobile-nav-link py-3 px-4 rounded-xl text-base font-medium text-stone-700 dark:text-stone-300 hover:bg-stone-200/70 dark:hover:bg-stone-900 transition-colors">聯絡洽詢</a>
+        <a href="tel:0928857739" class="mobile-nav-link mt-2 py-3 px-4 rounded-xl bg-stone-900 dark:bg-stone-100 text-stone-50 dark:text-stone-900 text-center text-sm font-medium">
+          直接致電 0928-857-739
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 首頁簡介區塊 (Hero) ==================== -->
+    <section id="home" class="relative light-grid border-b border-stone-200/80 dark:border-stone-800/80 overflow-hidden">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 pt-12 pb-14 sm:pt-20 sm:pb-20 lg:pt-24 lg:pb-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- 左側品牌主文案 -->
+          <div class="lg:col-span-7 fade-in-up">
+            <!-- Google 商家評分與工廠狀態膠囊標籤 -->
+            <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full border border-stone-200 dark:border-stone-800 bg-white/90 dark:bg-stone-900/90 shadow-sm text-xs font-medium text-stone-700 dark:text-stone-300 mb-6">
+              <span class="relative flex h-2 w-2">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+              </span>
+              <span>Google 商家 5.0 ★（5 則評論）</span>
+              <span class="text-stone-300 dark:text-stone-700">|</span>
+              <span>高雄楠梓・工廠直營</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl lg:text-[52px] font-bold tracking-tight leading-[1.18] text-stone-900 dark:text-stone-50">
+              精密模具與客製雕刻，
+              <span class="block mt-1.5 text-brass-600 dark:text-brass-300">從工廠直達您的品牌。</span>
+            </h1>
+
+            <p class="mt-6 text-base sm:text-lg leading-relaxed text-stone-600 dark:text-stone-400 max-w-2xl">
+              我們是<strong class="font-semibold text-stone-900 dark:text-stone-100">嵩達精密有限公司</strong>，深耕高雄楠梓逾四十五年。專營<strong class="font-medium text-stone-800 dark:text-stone-200">精密沖壓模座</strong>、<strong class="font-medium text-stone-800 dark:text-stone-200">自動化設備零件加工</strong>及<strong class="font-medium text-stone-800 dark:text-stone-200">CNC 客製化烙印模</strong>（烘焙糕點銅模、出口棧板高功率印模、鋼印皂章），少量一件即可製作。
+            </p>
+
+            <!-- 行動呼籲按鈕 -->
+            <div class="mt-8 flex flex-wrap items-center gap-3.5">
+              <a
+                href="#contact"
+                class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-stone-900 dark:bg-stone-100 text-stone-50 dark:text-stone-900 text-sm font-medium hover:bg-stone-700 dark:hover:bg-stone-300 transition-all shadow-sm hover:shadow-md"
+              >
+                <span>免費傳圖估價</span>
+                <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                </svg>
+              </a>
+
+              <a
+                href="#gallery"
+                class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl border border-stone-300 dark:border-stone-700 bg-white/90 dark:bg-stone-900 text-stone-800 dark:text-stone-200 text-sm font-medium hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors"
+              >
+                <span>瀏覽烙印實績</span>
+              </a>
+
+              <a
+                href="tel:0928857739"
+                class="inline-flex items-center gap-2 px-3 py-3 text-sm font-medium text-stone-600 dark:text-stone-400 hover:text-brass-600 dark:hover:text-brass-300 transition-colors"
+              >
+                <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.95.68l1.5 4.49a1 1 0 01-.5 1.21l-2.26 1.13a11.04 11.04 0 005.52 5.52l1.13-2.26a1 1 0 011.21-.5l4.49 1.5a1 1 0 01.68.95V19a2 2 0 01-2 2h-1C9.72 21 3 14.28 3 6V5z"/>
+                </svg>
+                <span>0928-857-739</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- 右側精密工程藍圖視覺卡片 -->
+          <div class="lg:col-span-5 fade-in-up" style="animation-delay: 0.1s;">
+            <div class="relative rounded-3xl border border-stone-800 bg-stone-900 text-stone-100 p-6 sm:p-7 shadow-2xl overflow-hidden blueprint-grid">
+              <!-- 微光暈裝飾 -->
+              <div class="pointer-events-none absolute -top-24 -right-24 w-64 h-64 rounded-full bg-brass-500/20 blur-3xl"></div>
+              <div class="pointer-events-none absolute -bottom-20 -left-20 w-52 h-52 rounded-full bg-amber-300/10 blur-3xl"></div>
+
+              <!-- 頂部標籤列 -->
+              <div class="relative flex items-center justify-between text-[11px] font-mono text-stone-400 pb-4 border-b border-stone-800/90">
+                <span class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-brass-400"></span>
+                  SONGDA · SPEC 1980
+                </span>
+                <span class="px-2 py-0.5 rounded-full bg-brass-400/15 text-brass-300 border border-brass-400/30">CNC / DIE SET</span>
+              </div>
+
+              <!-- 中央精密黃銅印模與沖壓模座幾何示意 SVG -->
+              <div class="relative my-5 flex items-center justify-center">
+                <svg class="w-full max-w-[320px] h-auto" viewBox="0 0 360 220" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="精密沖壓模座與黃銅雕刻示意圖">
+                  <defs>
+                    <linearGradient id="heroBrass" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#f2d68d"/>
+                      <stop offset="48%" stop-color="#ca9e4a"/>
+                      <stop offset="100%" stop-color="#8c5f21"/>
+                    </linearGradient>
+                    <linearGradient id="heroSteel" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#44403c"/>
+                      <stop offset="100%" stop-color="#1c1917"/>
+                    </linearGradient>
+                  </defs>
+
+                  <!-- 工程輔助十字線 -->
+                  <line x1="20" y1="110" x2="340" y2="110" stroke="#ca9e4a" stroke-opacity="0.22" stroke-dasharray="4 4"/>
+                  <line x1="180" y1="16" x2="180" y2="204" stroke="#ca9e4a" stroke-opacity="0.22" stroke-dasharray="4 4"/>
+
+                  <!-- 底部精密模座底板 -->
+                  <path d="M58 148L180 198L302 148L180 98L58 148Z" fill="url(#heroSteel)" stroke="#78716c" stroke-width="1.4"/>
+                  <path d="M58 148V166L180 214L302 166V148L180 198L58 148Z" fill="#292524" stroke="#57534e" stroke-width="1.2"/>
+
+                  <!-- 四角精密導柱孔位 -->
+                  <ellipse cx="102" cy="148" rx="10" ry="5.5" fill="#1c1917" stroke="#dabb78" stroke-width="1.4"/>
+                  <ellipse cx="258" cy="148" rx="10" ry="5.5" fill="#1c1917" stroke="#dabb78" stroke-width="1.4"/>
+                  <ellipse cx="180" cy="116" rx="10" ry="5.5" fill="#1c1917" stroke="#a8a29e" stroke-width="1.2"/>
+                  <ellipse cx="180" cy="180" rx="10" ry="5.5" fill="#1c1917" stroke="#a8a29e" stroke-width="1.2"/>
+
+                  <!-- 上層精雕黃銅模塊（浮空立體呈現） -->
+                  <g transform="translate(0, -14)">
+                    <path d="M114 92L180 120L246 92L180 64L114 92Z" fill="url(#heroBrass)" stroke="#fef3c7" stroke-width="1"/>
+                    <path d="M114 92V122L180 150V120L114 92Z" fill="#9c6a2a" stroke="#784f1f" stroke-width="0.9"/>
+                    <path d="M246 92V122L180 150V120L246 92Z" fill="#b88635" stroke="#784f1f" stroke-width="0.9"/>
+                    <!-- 黃銅表面精雕文字「嵩」 -->
+                    <text x="180" y="99" text-anchor="middle" fill="#451a03" font-size="22" font-weight="700" font-family="'Noto Sans TC', sans-serif" transform="rotate(0 180 95)">嵩達</text>
+                  </g>
+
+                  <!-- 尺寸標註線 -->
+                  <path d="M294 62L322 62L322 140" stroke="#dabb78" stroke-width="1" stroke-opacity="0.7" stroke-dasharray="3 2"/>
+                  <circle cx="294" cy="62" r="2.5" fill="#dabb78"/>
+                  <text x="318" y="54" text-anchor="end" fill="#e9d6ad" font-size="9" font-family="monospace">±0.01 mm</text>
+                </svg>
+              </div>
+
+              <!-- 底部三項關鍵指標 -->
+              <div class="relative grid grid-cols-3 gap-2.5 pt-4 border-t border-stone-800/90 text-center">
+                <div class="rounded-xl bg-stone-950/60 border border-stone-800 px-2 py-2.5">
+                  <p class="text-sm font-semibold text-brass-300">45+</p>
+                  <p class="text-[10px] text-stone-400 mt-0.5">年加工資歷</p>
+                </div>
+                <div class="rounded-xl bg-stone-950/60 border border-stone-800 px-2 py-2.5">
+                  <p class="text-sm font-semibold text-stone-100">1 件</p>
+                  <p class="text-[10px] text-stone-400 mt-0.5">客製可開模</p>
+                </div>
+                <div class="rounded-xl bg-stone-950/60 border border-stone-800 px-2 py-2.5">
+                  <p class="text-sm font-semibold text-stone-100">3–5 天</p>
+                  <p class="text-[10px] text-stone-400 mt-0.5">烙印模交期</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 四格公司關鍵資訊摘要列 -->
+        <div class="mt-12 sm:mt-16 grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
+          <div class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white/85 dark:bg-stone-900/85 p-4 sm:p-5 shadow-sm">
+            <p class="text-[11px] font-medium uppercase tracking-widest text-stone-500 dark:text-stone-400">Founded</p>
+            <p class="mt-1 text-xl sm:text-2xl font-bold tracking-tight text-stone-900 dark:text-stone-50">1980 年</p>
+            <p class="mt-0.5 text-xs text-stone-500 dark:text-stone-400">深耕精密加工・2017 轉型升級</p>
+          </div>
+
+          <div class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white/85 dark:bg-stone-900/85 p-4 sm:p-5 shadow-sm">
+            <p class="text-[11px] font-medium uppercase tracking-widest text-stone-500 dark:text-stone-400">Rating</p>
+            <p class="mt-1 text-xl sm:text-2xl font-bold tracking-tight text-brass-600 dark:text-brass-300">5.0 ★</p>
+            <p class="mt-0.5 text-xs text-stone-500 dark:text-stone-400">Google 商家滿分 5 則好評</p>
+          </div>
+
+          <div class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white/85 dark:bg-stone-900/85 p-4 sm:p-5 shadow-sm">
+            <p class="text-[11px] font-medium uppercase tracking-widest text-stone-500 dark:text-stone-400">Location</p>
+            <p class="mt-1 text-xl sm:text-2xl font-bold tracking-tight text-stone-900 dark:text-stone-50">高雄楠梓</p>
+            <p class="mt-0.5 text-xs text-stone-500 dark:text-stone-400">興楠路 15 巷 40 號</p>
+          </div>
+
+          <div class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white/85 dark:bg-stone-900/85 p-4 sm:p-5 shadow-sm">
+            <p class="text-[11px] font-medium uppercase tracking-widest text-stone-500 dark:text-stone-400">Tax ID</p>
+            <p class="mt-1 text-xl sm:text-2xl font-bold tracking-tight font-mono text-stone-900 dark:text-stone-50">76365182</p>
+            <p class="mt-0.5 text-xs text-stone-500 dark:text-stone-400">經濟部合法登記有限公司</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 核心服務三張卡片 (Works / Services) ==================== -->
+    <section id="works" class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 sm:mb-12">
+        <div>
+          <p class="text-xs font-medium uppercase tracking-widest text-brass-600 dark:text-brass-300 mb-2">Core Services</p>
+          <h2 class="text-2xl sm:text-4xl font-bold tracking-tight text-stone-900 dark:text-stone-50">三大核心專業服務</h2>
+        </div>
+        <p class="text-sm text-stone-600 dark:text-stone-400 max-w-md leading-relaxed">
+          點擊任一張卡片可檢視詳細加工規範、適用材質與製作說明，並一鍵帶入右側詢價表單。
+        </p>
+      </div>
+
+      <!-- 響應式三欄網格 -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7">
+
+        <!-- 卡片 1：沖壓模座與模具製作 -->
+        <article
+          class="project-card group cursor-pointer flex flex-col bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-2xl overflow-hidden hover:border-brass-400 dark:hover:border-brass-500/70 transition-all duration-300 hover:-translate-y-1 shadow-sm hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-brass-400"
+          tabindex="0"
+          role="button"
+          aria-label="檢視服務：沖壓模座與模具製作"
+          data-project-id="mold"
+        >
+          <div class="relative aspect-[4/3] w-full overflow-hidden bg-gradient-to-br from-stone-800 via-stone-900 to-stone-950 flex items-center justify-center p-6 blueprint-grid">
+            <svg class="w-full h-full max-w-[260px] transition-transform duration-500 group-hover:scale-105" viewBox="0 0 260 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="cardMoldPlate" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#57534e"/>
+                  <stop offset="100%" stop-color="#292524"/>
+                </linearGradient>
+                <linearGradient id="cardMoldPin" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#a8a29e"/>
+                  <stop offset="45%" stop-color="#f5f5f4"/>
+                  <stop offset="100%" stop-color="#78716c"/>
+                </linearGradient>
+              </defs>
+              <!-- 底部模座 -->
+              <rect x="28" y="120" width="204" height="28" rx="4" fill="url(#cardMoldPlate)" stroke="#a8a29e" stroke-width="1.2"/>
+              <!-- 上部模座 -->
+              <rect x="40" y="42" width="180" height="24" rx="4" fill="url(#cardMoldPlate)" stroke="#d6d3d1" stroke-width="1.2"/>
+              <!-- 左右精密導柱 -->
+              <rect x="52" y="28" width="14" height="106" rx="3" fill="url(#cardMoldPin)" stroke="#57534e" stroke-width="0.8"/>
+              <rect x="194" y="28" width="14" height="106" rx="3" fill="url(#cardMoldPin)" stroke="#57534e" stroke-width="0.8"/>
+              <!-- 導套 -->
+              <rect x="46" y="66" width="26" height="20" rx="2" fill="#dabb78" fill-opacity="0.85" stroke="#7c5124" stroke-width="1"/>
+              <rect x="188" y="66" width="26" height="20" rx="2" fill="#dabb78" fill-opacity="0.85" stroke="#7c5124" stroke-width="1"/>
+              <!-- 中央模仁與彈簧 -->
+              <rect x="102" y="66" width="56" height="26" rx="2" fill="#44403c" stroke="#dabb78" stroke-width="1.2"/>
+              <rect x="108" y="96" width="44" height="24" rx="2" fill="#292524" stroke="#a8a29e" stroke-width="1"/>
+              <path d="M84 68L92 75L84 82L92 89L84 96L92 103L84 110L92 117" stroke="#dabb78" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M176 68L168 75L176 82L168 89L176 96L168 103L176 110L168 117" stroke="#dabb78" stroke-width="1.8" stroke-linecap="round"/>
+              <!-- 標註 -->
+              <text x="130" y="164" text-anchor="middle" fill="#e9d6ad" font-size="10" font-family="monospace" letter-spacing="1.5">PRECISION DIE SET</text>
+            </svg>
+            <span class="absolute top-3.5 left-3.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium tracking-widest bg-stone-950/75 text-brass-300 border border-brass-400/30 backdrop-blur-sm">01</span>
+            <span class="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-full text-xs font-medium bg-white/95 text-stone-800 backdrop-blur-sm">模具製造</span>
+          </div>
+
+          <div class="flex flex-col flex-1 p-6">
+            <p class="text-xs text-stone-500 dark:text-stone-400 mb-2">模具開發・維修保養・沖壓代工</p>
+            <h3 class="text-lg sm:text-xl font-semibold tracking-tight text-stone-900 dark:text-stone-100 mb-2.5 group-hover:text-brass-600 dark:group-hover:text-brass-300 transition-colors">
+              沖壓模座與模具製作
+            </h3>
+            <p class="text-sm leading-relaxed text-stone-600 dark:text-stone-400 mb-5 flex-1">
+              專營各式沖床模座、華司模座、導柱座製作與模座維修保養，並提供金屬五金模具開設計製造及沖床代工生產。
+            </p>
+            <div class="flex flex-wrap gap-1.5 mb-5">
+              <span class="px-2.5 py-1 rounded-lg bg-stone-100 dark:bg-stone-800 text-[11px] text-stone-700 dark:text-stone-300">沖床模座</span>
+              <span class="px-2.5 py-1 rounded-lg bg-stone-100 dark:bg-stone-800 text-[11px] text-stone-700 dark:text-stone-300">導柱座 / 華司模座</span>
+              <span class="px-2.5 py-1 rounded-lg bg-stone-100 dark:bg-stone-800 text-[11px] text-stone-700 dark:text-stone-300">沖壓代工</span>
+            </div>
+            <div class="flex items-center justify-between pt-4 border-t border-stone-200/80 dark:border-stone-800 text-xs font-medium text-stone-800 dark:text-stone-200">
+              <span>檢視服務詳情</span>
+              <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+              </svg>
+            </div>
+          </div>
+        </article>
+
+        <!-- 卡片 2：精密機械與設備加工 -->
+        <article
+          class="project-card group cursor-pointer flex flex-col bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-2xl overflow-hidden hover:border-brass-400 dark:hover:border-brass-500/70 transition-all duration-300 hover:-translate-y-1 shadow-sm hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-brass-400"
+          tabindex="0"
+          role="button"
+          aria-label="檢視服務：精密機械與設備加工"
+          data-project-id="machining"
+        >
+          <div class="relative aspect-[4/3] w-full overflow-hidden bg-gradient-to-br from-slate-800 via-stone-900 to-slate-950 flex items-center justify-center p-6 blueprint-grid">
+            <svg class="w-full h-full max-w-[260px] transition-transform duration-500 group-hover:scale-105" viewBox="0 0 260 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="cardCncHead" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#94a3b8"/>
+                  <stop offset="50%" stop-color="#f1f5f9"/>
+                  <stop offset="100%" stop-color="#64748b"/>
+                </linearGradient>
+              </defs>
+              <!-- CNC 主軸頭 -->
+              <rect x="108" y="16" width="44" height="32" rx="4" fill="url(#cardCncHead)" stroke="#475569" stroke-width="1.2"/>
+              <path d="M116 48H144L138 66H122L116 48Z" fill="#cbd5e1" stroke="#475569" stroke-width="1"/>
+              <!-- 銑削刀具 -->
+              <rect x="125" y="66" width="10" height="34" rx="1.5" fill="#dabb78" stroke="#7c5124" stroke-width="0.9"/>
+              <line x1="125" y1="74" x2="135" y2="79" stroke="#7c5124" stroke-width="1.2"/>
+              <line x1="125" y1="84" x2="135" y2="89" stroke="#7c5124" stroke-width="1.2"/>
+              <line x1="125" y1="93" x2="135" y2="97" stroke="#7c5124" stroke-width="1.2"/>
+              <!-- 工件本體 -->
+              <rect x="44" y="100" width="172" height="34" rx="3" fill="#334155" stroke="#94a3b8" stroke-width="1.3"/>
+              <!-- 工件精密搪孔與槽 -->
+              <circle cx="80" cy="117" r="9" fill="#0f172a" stroke="#dabb78" stroke-width="1.4"/>
+              <circle cx="180" cy="117" r="9" fill="#0f172a" stroke="#dabb78" stroke-width="1.4"/>
+              <rect x="112" y="100" width="36" height="10" rx="1" fill="#0f172a" stroke="#dabb78" stroke-width="1"/>
+              <!-- T 型工作床台 -->
+              <rect x="24" y="134" width="212" height="14" rx="2" fill="#475569" stroke="#94a3b8" stroke-width="1"/>
+              <!-- 角度量測光環 -->
+              <circle cx="130" cy="100" r="3" fill="#fef08a"/>
+              <path d="M114 96C120 92 126 91 130 91" stroke="#fde047" stroke-width="1.2" stroke-linecap="round"/>
+              <path d="M146 96C140 92 134 91 130 91" stroke="#fde047" stroke-width="1.2" stroke-linecap="round"/>
+              <text x="130" y="166" text-anchor="middle" fill="#cbd5e1" font-size="10" font-family="monospace" letter-spacing="1.5">CNC MILLING · GRINDING</text>
+            </svg>
+            <span class="absolute top-3.5 left-3.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium tracking-widest bg-stone-950/75 text-brass-300 border border-brass-400/30 backdrop-blur-sm">02</span>
+            <span class="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-full text-xs font-medium bg-white/95 text-stone-800 backdrop-blur-sm">設備加工</span>
+          </div>
+
+          <div class="flex flex-col flex-1 p-6">
+            <p class="text-xs text-stone-500 dark:text-stone-400 mb-2">自動化零件・研磨・銑床搪孔</p>
+            <h3 class="text-lg sm:text-xl font-semibold tracking-tight text-stone-900 dark:text-stone-100 mb-2.5 group-hover:text-brass-600 dark:group-hover:text-brass-300 transition-colors">
+              精密機械與設備加工
+            </h3>
+            <p class="text-sm leading-relaxed text-stone-600 dark:text-stone-400 mb-5 flex-1">
+              2017 年起擴展自動化設備零件加工能量，提供各式平面研磨、圓柱研磨、龍門銑床加工、CNC 搪孔與機械五金精密製造。
+            </p>
+            <div class="flex flex-wrap gap-1.5 mb-5">
+              <span class="px-2.5 py-1 rounded-lg bg-stone-100 dark:bg-stone-800 text-[11px] text-stone-700 dark:text-stone-300">平面 / 圓柱研磨</span>
+              <span class="px-2.5 py-1 rounded-lg bg-stone-100 dark:bg-stone-800 text-[11px] text-stone-700 dark:text-stone-300">龍門銑床</span>
+              <span class="px-2.5 py-1 rounded-lg bg-stone-100 dark:bg-stone-800 text-[11px] text-stone-700 dark:text-stone-300">CNC 搪孔</span>
+            </div>
+            <div class="flex items-center justify-between pt-4 border-t border-stone-200/80 dark:border-stone-800 text-xs font-medium text-stone-800 dark:text-stone-200">
+              <span>檢視服務詳情</span>
+              <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+              </svg>
+            </div>
+          </div>
+        </article>
+
+        <!-- 卡片 3：CNC 精緻雕刻與客製印模 -->
+        <article
+          class="project-card group cursor-pointer flex flex-col bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-2xl overflow-hidden hover:border-brass-400 dark:hover:border-brass-500/70 transition-all duration-300 hover:-translate-y-1 shadow-sm hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-brass-400"
+          tabindex="0"
+          role="button"
+          aria-label="檢視服務：CNC 精緻雕刻與客製印模"
+          data-project-id="engraving"
+        >
+          <div class="relative aspect-[4/3] w-full overflow-hidden bg-gradient-to-br from-amber-100 via-orange-50 to-stone-200">
+            <!-- 預設精緻向量示意圖（實拍檔尚未放置時無縫顯示） -->
+            <div class="absolute inset-0 flex items-center justify-center">
+              <svg class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                  <linearGradient id="card3Pan" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#3f3f46"/>
+                    <stop offset="100%" stop-color="#18181b"/>
+                  </linearGradient>
+                  <linearGradient id="card3Cake" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#f3c677"/>
+                    <stop offset="100%" stop-color="#d99441"/>
+                  </linearGradient>
+                </defs>
+                <rect width="400" height="300" fill="url(#card3Pan)"/>
+                <!-- 烤盤模具圓角陰影 -->
+                <rect x="28" y="36" width="344" height="228" rx="36" fill="#27272a" stroke="#52525b" stroke-width="2"/>
+                <circle cx="348" cy="116" r="10" fill="#18181b" stroke="#52525b" stroke-width="1.5"/>
+                <circle cx="52" cy="186" r="10" fill="#18181b" stroke="#52525b" stroke-width="1.5"/>
+                <!-- 後排微糊雞蛋糕 -->
+                <g opacity="0.88" transform="translate(88, 22) scale(0.76)">
+                  <rect x="0" y="0" width="248" height="126" rx="63" fill="#c98636"/>
+                  <rect x="0" y="-8" width="248" height="126" rx="63" fill="url(#card3Cake)"/>
+                  <text x="124" y="54" text-anchor="middle" fill="#6b3410" font-size="22" font-weight="600" font-family="'Inter', sans-serif" letter-spacing="2">A GU PANCAKE</text>
+                  <text x="124" y="84" text-anchor="middle" fill="#6b3410" font-size="24" font-weight="700" font-family="'Noto Sans TC', sans-serif" letter-spacing="3">雞蛋糕專売店</text>
+                </g>
+                <!-- 前排主視覺雞蛋糕 -->
+                <g transform="translate(46, 114)">
+                  <rect x="0" y="18" width="276" height="140" rx="70" fill="#b47329"/>
+                  <rect x="0" y="0" width="276" height="140" rx="70" fill="url(#card3Cake)" stroke="#fde68a" stroke-width="1.2"/>
+                  <!-- 雙雞蛋糕愛心烙印圖示 -->
+                  <ellipse cx="116" cy="40" rx="28" ry="18" fill="none" stroke="#5c2808" stroke-width="2.4" transform="rotate(-12 116 40)"/>
+                  <ellipse cx="158" cy="42" rx="28" ry="18" fill="none" stroke="#5c2808" stroke-width="2.4" transform="rotate(14 158 42)"/>
+                  <path d="M120 35C120 31 114 31 114 35C114 39 120 43 120 43C120 43 126 39 126 35C126 31 120 31 120 35Z" fill="#5c2808"/>
+                  <text x="138" y="84" text-anchor="middle" fill="#5c2808" font-size="22" font-weight="700" font-family="'Inter', sans-serif" letter-spacing="2.2">A GU PANCAKE</text>
+                  <text x="138" y="114" text-anchor="middle" fill="#5c2808" font-size="24" font-weight="700" font-family="'Noto Sans TC', sans-serif" letter-spacing="4">雞蛋糕專売店</text>
+                </g>
+              </svg>
+            </div>
+            <!-- 實拍代表圖（與 index.html 放於同一資料夾或透過按鈕選取時自動平滑覆蓋顯示） -->
+            <img
+              src="LINE_ALBUM_20210325 成品區_261221_22.jpg"
+              alt="客製化雞蛋糕烙印模實拍成品 - A GU PANCAKE"
+              data-asset-name="LINE_ALBUM_20210325 成品區_261221_22.jpg"
+              class="local-asset-img absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-500 group-hover:scale-105"
+              onload="this.classList.remove('opacity-0'); this.classList.add('opacity-100');"
+              onerror="this.classList.add('hidden');"
+              loading="lazy"
+            >
+            <span class="absolute top-3.5 left-3.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium tracking-widest bg-stone-950/75 text-brass-300 border border-brass-400/30 backdrop-blur-sm">03</span>
+            <span class="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-full text-xs font-medium bg-white/95 text-stone-800 backdrop-blur-sm">客製雕刻</span>
+          </div>
+
+          <div class="flex flex-col flex-1 p-6">
+            <p class="text-xs text-stone-500 dark:text-stone-400 mb-2">依圖客製・少量即可開製</p>
+            <h3 class="text-lg sm:text-xl font-semibold tracking-tight text-stone-900 dark:text-stone-100 mb-2.5 group-hover:text-brass-600 dark:group-hover:text-brass-300 transition-colors">
+              CNC 精緻雕刻與客製印模
+            </h3>
+            <p class="text-sm leading-relaxed text-stone-600 dark:text-stone-400 mb-5 flex-1">
+              提供烘焙糕點烙印模、出口棧板高功率印模、皮雕／木作烙印、皂章、鋼印、皮斬刀與金屬銘牌製作，含修圖排版建議。
+            </p>
+            <div class="flex flex-wrap gap-1.5 mb-5">
+              <span class="px-2.5 py-1 rounded-lg bg-stone-100 dark:bg-stone-800 text-[11px] text-stone-700 dark:text-stone-300">糕點烘焙烙印</span>
+              <span class="px-2.5 py-1 rounded-lg bg-stone-100 dark:bg-stone-800 text-[11px] text-stone-700 dark:text-stone-300">出口棧板高功率</span>
+              <span class="px-2.5 py-1 rounded-lg bg-stone-100 dark:bg-stone-800 text-[11px] text-stone-700 dark:text-stone-300">皂章 / 鋼印</span>
+            </div>
+            <div class="flex items-center justify-between pt-4 border-t border-stone-200/80 dark:border-stone-800 text-xs font-medium text-stone-800 dark:text-stone-200">
+              <span>檢視服務詳情</span>
+              <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+              </svg>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 客製化烙印模成品實績 (Gallery) ==================== -->
+    <section id="gallery" class="border-t border-stone-200/80 dark:border-stone-800/80 bg-white dark:bg-stone-900/40 py-16 sm:py-24">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8">
+          <div>
+            <p class="text-xs font-medium uppercase tracking-widest text-brass-600 dark:text-brass-300 mb-2">Branding Iron Showcase</p>
+            <h2 class="text-2xl sm:text-4xl font-bold tracking-tight text-stone-900 dark:text-stone-50">客製化烙印模成品實績</h2>
+            <p class="mt-2.5 text-sm text-stone-600 dark:text-stone-400 max-w-xl leading-relaxed">
+              依據客戶 LOGO 與字體粗細進行專業線條修整與深雕測試，確保不同材質皆能清晰顯色，點擊任一作品可放大檢視細節。
+            </p>
+          </div>
+
+          <!-- 分類篩選與選用實拍圖按鈕 -->
+          <div class="flex flex-wrap items-center gap-2">
+            <div id="galleryFilters" class="inline-flex flex-wrap items-center gap-1.5" role="group" aria-label="成品分類篩選">
+              <button type="button" data-filter="all" class="gallery-filter-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-stone-900 text-stone-50 dark:bg-stone-100 dark:text-stone-900 transition-colors">
+                全部 (8)
+              </button>
+              <button type="button" data-filter="pastry" class="gallery-filter-btn px-3.5 py-2 rounded-xl text-xs font-medium border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-900 text-stone-600 dark:text-stone-300 hover:border-stone-400 dark:hover:border-stone-500 transition-colors">
+                糕點蛋糕
+              </button>
+              <button type="button" data-filter="bread" class="gallery-filter-btn px-3.5 py-2 rounded-xl text-xs font-medium border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-900 text-stone-600 dark:text-stone-300 hover:border-stone-400 dark:hover:border-stone-500 transition-colors">
+                烘焙麵點
+              </button>
+              <button type="button" data-filter="brand" class="gallery-filter-btn px-3.5 py-2 rounded-xl text-xs font-medium border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-900 text-stone-600 dark:text-stone-300 hover:border-stone-400 dark:hover:border-stone-500 transition-colors">
+                企業活動
+              </button>
+            </div>
+
+            <input id="localPhotoInput" type="file" accept="image/*" multiple class="hidden">
+            <button
+              id="localPhotoTriggerBtn"
+              type="button"
+              title="直接套用您電腦中的原檔名實拍 JPG 照片進行即時預覽"
+              class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-dashed border-stone-300 dark:border-stone-700 text-xs font-medium text-stone-600 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors"
+            >
+              <svg class="w-3.5 h-3.5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1M16 8l-4-4m0 0L8 8m4-4v12"/>
+              </svg>
+              <span>套用本機實拍圖</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 工業專案亮點橫幅：出口棧板專用高功率印模 -->
+        <div class="mb-7 rounded-2xl border border-stone-800 bg-gradient-to-r from-stone-900 via-stone-900 to-stone-800 text-stone-100 overflow-hidden shadow-md">
+          <div class="grid grid-cols-1 md:grid-cols-12 items-center">
+            <!-- 左側木紋與熱處理檢疫印模 SVG 視覺 -->
+            <div class="md:col-span-4 h-36 md:h-full bg-[#c99e67] relative flex items-center justify-center overflow-hidden">
+              <svg class="w-full h-full object-cover" viewBox="0 0 360 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="出口棧板專用高功率印模 TW-KH063 HT 烙印示意">
+                <defs>
+                  <linearGradient id="palletWood" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#deb884"/>
+                    <stop offset="50%" stop-color="#cda069"/>
+                    <stop offset="100%" stop-color="#bf9159"/>
+                  </linearGradient>
+                </defs>
+                <rect width="360" height="180" fill="url(#palletWood)"/>
+                <!-- 木紋線條 -->
+                <path d="M0 24Q90 18 180 28T360 22" stroke="#a67441" stroke-width="1.2" stroke-opacity="0.35"/>
+                <path d="M0 64Q120 72 240 58T360 66" stroke="#a67441" stroke-width="1.4" stroke-opacity="0.3"/>
+                <path d="M0 112Q90 104 200 118T360 110" stroke="#a67441" stroke-width="1.1" stroke-opacity="0.32"/>
+                <path d="M0 154Q140 162 260 148T360 156" stroke="#a67441" stroke-width="1.3" stroke-opacity="0.3"/>
+                <!-- ISPM-15 檢疫燒灼黑框標章 -->
+                <g transform="translate(52, 42) rotate(-2)">
+                  <rect x="0" y="0" width="256" height="94" rx="3" fill="none" stroke="#241307" stroke-width="4.5"/>
+                  <line x1="68" y1="0" x2="68" y2="94" stroke="#241307" stroke-width="3.5"/>
+                  <!-- 麥穗標記 -->
+                  <path d="M34 18V76M20 30L34 40L48 30M20 46L34 56L48 46" stroke="#241307" stroke-width="3.2" stroke-linecap="round"/>
+                  <text x="162" y="42" text-anchor="middle" fill="#241307" font-size="25" font-weight="800" font-family="monospace" letter-spacing="1.5">TW-KH063</text>
+                  <text x="162" y="76" text-anchor="middle" fill="#241307" font-size="26" font-weight="800" font-family="monospace" letter-spacing="4">HT</text>
+                </g>
+              </svg>
+              <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-stone-950/80 text-amber-300 text-[10px] font-mono border border-amber-400/40">HIGH POWER</span>
+            </div>
+
+            <!-- 右側文案與 CTA -->
+            <div class="md:col-span-8 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 rounded-full bg-amber-400/15 text-amber-300 text-[11px] font-medium border border-amber-400/30">工業熱銷專案</span>
+                  <h3 class="text-base sm:text-lg font-semibold tracking-tight text-white">出口棧板專用高功率印模</h3>
+                </div>
+                <p class="text-xs sm:text-sm text-stone-300 leading-relaxed max-w-xl">
+                  針對木棧板熱處理檢疫標章（如 <span class="font-mono text-amber-200">TW-KH063 HT</span> 等級編號）設計厚實深雕黃銅模頭，高功率穩定供熱、連續壓印依然焦黑清晰、極致耐磨。
+                </p>
+              </div>
+              <button
+                type="button"
+                id="palletInquiryBtn"
+                class="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-brass-300 text-stone-950 text-xs sm:text-sm font-semibold hover:bg-brass-200 transition-colors shadow-sm"
+              >
+                <span>洽詢工業印模</span>
+                <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 出口棧板專用高功率烙印模：影片與銅模細節展示區 -->
+        <div class="mb-9 rounded-3xl border border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-900/90 p-5 sm:p-7 shadow-sm">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <!-- 左側：影片展示播放器（支援本機 MP4 自動載入，無檔案時顯示動態烙印演示） -->
+            <div class="lg:col-span-7">
+              <div class="relative aspect-video w-full rounded-2xl overflow-hidden border border-stone-800 bg-stone-950 shadow-inner">
+                <video
+                  id="palletDemoVideo"
+                  src="2025-05-25-173118139.mp4"
+                  controls
+                  playsinline
+                  preload="metadata"
+                  class="relative z-10 w-full h-full object-cover hidden"
+                ></video>
+
+                <!-- 影片尚未放於同資料夾時的動態烙印演示備援 -->
+                <div id="palletFallbackStage" class="absolute inset-0 flex flex-col justify-between p-4 sm:p-5 bg-gradient-to-br from-stone-900 via-stone-900 to-stone-950 blueprint-grid">
+                  <div class="flex items-center justify-between gap-2 text-[11px] font-mono text-amber-200/90">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-400/15 border border-amber-400/30">
+                      <span class="w-1.5 h-1.5 rounded-full bg-amber-300 animate-pulse"></span>
+                      DEMO · 2025-05-25-173118139.mp4
+                    </span>
+                    <span class="text-stone-400 hidden sm:inline">ISPM-15 / TW-KH063 HT</span>
+                  </div>
+
+                  <div class="my-auto flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <!-- 黃銅深雕模頭示意 -->
+                    <div class="w-44 sm:w-48 rounded-xl border border-amber-300/40 bg-gradient-to-br from-amber-300 via-brass-500 to-stone-800 p-3 text-stone-950 shadow-lg">
+                      <p class="text-[10px] font-mono uppercase tracking-wider opacity-80">Brass Die Head</p>
+                      <p class="mt-1 text-sm font-bold tracking-wide">TW-KH063</p>
+                      <p class="text-xs font-extrabold tracking-widest">HT · 深雕模仁</p>
+                    </div>
+                    <!-- 木棧板壓印焦痕示意 -->
+                    <div class="w-48 sm:w-52 rounded-xl border border-amber-900/50 bg-[#cfa26b] p-3 text-[#241307] shadow-lg">
+                      <div class="border-2 border-[#241307] rounded-sm px-2.5 py-2 flex items-center gap-2.5">
+                        <span class="text-xs font-black border-r-2 border-[#241307] pr-2">麥穗</span>
+                        <div class="leading-tight font-mono">
+                          <div class="text-xs font-black tracking-wider">TW-KH063</div>
+                          <div class="text-xs font-black tracking-widest">HT</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-stone-400">
+                    <span>將影片與 <code class="text-stone-200">index.html</code> 放同層即可播放實拍影片</span>
+                    <button
+                      type="button"
+                      id="palletVideoZoomBtn"
+                      class="px-3 py-1 rounded-lg bg-brass-300 text-stone-950 font-semibold hover:bg-brass-200 transition-colors"
+                    >
+                      放大檢視效果
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 右側：高功率烙印模重點說明與快速操作 -->
+            <div class="lg:col-span-5 space-y-4">
+              <div>
+                <p class="text-xs font-medium uppercase tracking-widest text-brass-600 dark:text-brass-300 mb-1">Export Pallet Branding Iron</p>
+                <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-stone-900 dark:text-stone-50">
+                  出口棧板專用高功率烙印模
+                </h3>
+                <p class="mt-2 text-sm leading-relaxed text-stone-600 dark:text-stone-400">
+                  針對外銷木棧板熱處理檢疫標章（如 <span class="font-mono font-semibold text-stone-800 dark:text-stone-200">TW-KH063 HT</span>）打造高功率加熱與厚實黃銅深雕模頭，連續壓印不掉溫、字體焦黑俐落。
+                </p>
+              </div>
+
+              <ul class="space-y-2 text-xs sm:text-sm text-stone-700 dark:text-stone-300">
+                <li class="flex items-start gap-2">
+                  <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-brass-500 shrink-0"></span>
+                  <span>高功率穩定供熱，縮短單次壓印等待時間，提升出貨效率。</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-brass-500 shrink-0"></span>
+                  <span>可依檢疫編號、公司 LOGO 或棧板尺寸客製模頭規格。</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-brass-500 shrink-0"></span>
+                  <span>支援替換式模頭與售後檢修，降低長期耗材成本。</span>
+                </li>
+              </ul>
+
+              <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                <input id="localVideoInput" type="file" accept="video/mp4,video/*" class="hidden">
+                <button
+                  type="button"
+                  id="localVideoTriggerBtn"
+                  class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-950 text-xs font-medium text-stone-800 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors"
+                >
+                  <span>預覽本機影片</span>
+                </button>
+                <button
+                  type="button"
+                  id="palletSectionInquiryBtn"
+                  class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-stone-900 dark:bg-stone-100 text-stone-50 dark:text-stone-900 text-xs font-medium hover:bg-stone-700 dark:hover:bg-stone-300 transition-colors"
+                >
+                  <span>立即詢價此款</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8 張成品響應式網格（由腳本渲染專屬向量視覺 + 實拍圖自動覆蓋層） -->
+        <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5"></div>
+
+        <p class="mt-5 text-xs text-stone-500 dark:text-stone-400 flex items-center gap-2 leading-relaxed">
+          <svg class="w-4 h-4 shrink-0 text-brass-600 dark:text-brass-300" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="9"/>
+            <path stroke-linecap="round" d="M12 8h.01M11 12h1v4h1"/>
+          </svg>
+          <span>上方預設呈現品牌專屬成品示意圖；將您提供的 9 張原始 JPG 照片與本 <code class="px-1.5 py-0.5 rounded bg-stone-200/70 dark:bg-stone-800 text-[11px]">index.html</code> 放置於同一資料夾（或點「套用本機實拍圖」），即可自動切換為實拍照片。</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== 合作流程與售後保障 (Process) ==================== -->
+    <section id="process" class="border-t border-stone-200/80 dark:border-stone-800/80 py-16 sm:py-24">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 sm:mb-12">
+          <div>
+            <p class="text-xs font-medium uppercase tracking-widest text-brass-600 dark:text-brass-300 mb-2">How It Works</p>
+            <h2 class="text-2xl sm:text-4xl font-bold tracking-tight text-stone-900 dark:text-stone-50">透明可靠的合作流程</h2>
+          </div>
+          <p class="text-sm text-stone-600 dark:text-stone-400 max-w-md leading-relaxed">
+            由自有工廠師傅直接對接評估，免去中間溝通誤差，兼顧交期速度與品質保固。
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-6 shadow-sm">
+            <span class="inline-flex w-9 h-9 rounded-xl bg-brass-100 dark:bg-brass-900/50 text-brass-700 dark:text-brass-300 items-center justify-center font-mono text-xs font-semibold mb-4">01</span>
+            <h3 class="text-base font-semibold text-stone-900 dark:text-stone-100 mb-2">提供圖檔與需求</h3>
+            <p class="text-sm leading-relaxed text-stone-600 dark:text-stone-400">
+              透過 LINE 或表單傳送工程圖、LOGO 草圖或想法，告知尺寸、數量與加工材質。
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-6 shadow-sm">
+            <span class="inline-flex w-9 h-9 rounded-xl bg-brass-100 dark:bg-brass-900/50 text-brass-700 dark:text-brass-300 items-center justify-center font-mono text-xs font-semibold mb-4">02</span>
+            <h3 class="text-base font-semibold text-stone-900 dark:text-stone-100 mb-2">專業修圖與報價</h3>
+            <p class="text-sm leading-relaxed text-stone-600 dark:text-stone-400">
+              評估加工工法與熱烙暈開程度，提供簡易修圖排版建議與透明報價、預估交期。
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-6 shadow-sm">
+            <span class="inline-flex w-9 h-9 rounded-xl bg-brass-100 dark:bg-brass-900/50 text-brass-700 dark:text-brass-300 items-center justify-center font-mono text-xs font-semibold mb-4">03</span>
+            <h3 class="text-base font-semibold text-stone-900 dark:text-stone-100 mb-2">CNC 精雕與測試</h3>
+            <p class="text-sm leading-relaxed text-stone-600 dark:text-stone-400">
+              定案後即安排機台施作（烙印模約 3–5 工作天），完成後實測加熱顯色效果。
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-6 shadow-sm">
+            <span class="inline-flex w-9 h-9 rounded-xl bg-brass-100 dark:bg-brass-900/50 text-brass-700 dark:text-brass-300 items-center justify-center font-mono text-xs font-semibold mb-4">04</span>
+            <h3 class="text-base font-semibold text-stone-900 dark:text-stone-100 mb-2">驗收確認與保固</h3>
+            <p class="text-sm leading-relaxed text-stone-600 dark:text-stone-400">
+              烙印模回傳試印結果確認滿意後出貨；插電式電熱芯正常使用享有一個月換新保固。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 聯絡與詢價表單 (Contact) ==================== -->
+    <section id="contact" class="border-t border-stone-200/80 dark:border-stone-800/80 bg-white dark:bg-stone-900/40 py-16 sm:py-24">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="mb-10 sm:mb-12">
+          <p class="text-xs font-medium uppercase tracking-widest text-brass-600 dark:text-brass-300 mb-2">Contact &amp; Inquiry</p>
+          <h2 class="text-2xl sm:text-4xl font-bold tracking-tight text-stone-900 dark:text-stone-50">聯絡我們與免費詢價</h2>
+          <p class="mt-2.5 text-sm text-stone-600 dark:text-stone-400 max-w-xl leading-relaxed">
+            無論是大宗工業零件加工、模座維修或單顆客製烙印模製作，歡迎透過 LINE、電話或下方表單聯繫，我們將盡速為您服務。
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          <!-- 左側聯絡資訊卡欄 -->
+          <div class="lg:col-span-5 space-y-4">
+            <!-- 廠址與極簡位置示意卡 -->
+            <div class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-900 p-5 shadow-sm">
+              <div class="flex items-start justify-between gap-3 mb-4">
+                <div>
+                  <p class="text-xs text-stone-500 dark:text-stone-400 mb-0.5">工廠地址（Google 商家檔案）</p>
+                  <p class="text-sm sm:text-base font-semibold text-stone-900 dark:text-stone-100 leading-snug">
+                    811 高雄市楠梓區五常里<br>興楠路 15 巷 40 號
+                  </p>
+                </div>
+                <a
+                  href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ8Yx8pUMPbjQR-PQcSydBjpk?entry=gemini&utm_source=gemini&utm_campaign=gem-default"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="shrink-0 inline-flex items-center gap-1 px-3 py-2 rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 text-xs font-medium text-stone-700 dark:text-stone-200 hover:border-brass-400 transition-colors"
+                >
+                  <span>開啟地圖</span>
+                  <svg class="w-3.5 h-3.5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                  </svg>
+                </a>
+              </div>
+
+              <!-- 極簡向量道路位置示意圖（不依賴易被阻擋的外部 iframe） -->
+              <div class="rounded-xl overflow-hidden border border-stone-200/80 dark:border-stone-800 bg-stone-200/60 dark:bg-stone-950">
+                <svg class="w-full h-28" viewBox="0 0 420 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="興楠路15巷40號 位置示意圖">
+                  <rect width="420" height="120" class="fill-stone-200/70 dark:fill-stone-950"/>
+                  <path d="M0 32H420" class="stroke-white dark:stroke-stone-800" stroke-width="10"/>
+                  <path d="M135 0V120" class="stroke-white dark:stroke-stone-800" stroke-width="8"/>
+                  <path d="M250 32V120" class="stroke-white dark:stroke-stone-800" stroke-width="6"/>
+                  <path d="M250 78H370" class="stroke-white dark:stroke-stone-800" stroke-width="5"/>
+                  <path d="M0 95H135" class="stroke-white dark:stroke-stone-800" stroke-width="5"/>
+                  <!-- 標籤 -->
+                  <text x="64" y="25" class="fill-stone-500 dark:fill-stone-400" font-size="9" font-family="'Noto Sans TC', sans-serif">興楠路</text>
+                  <text x="258" y="66" class="fill-stone-500 dark:fill-stone-400" font-size="8.5" font-family="'Noto Sans TC', sans-serif">15 巷</text>
+                  <!-- 地標圖釘 -->
+                  <circle cx="305" cy="78" r="14" class="fill-brass-400/25"/>
+                  <circle cx="305" cy="78" r="6" class="fill-brass-600 dark:fill-brass-400 stroke-white dark:stroke-stone-900" stroke-width="2"/>
+                  <rect x="260" y="92" width="110" height="20" rx="6" class="fill-stone-900 dark:fill-stone-100"/>
+                  <text x="315" y="105" text-anchor="middle" class="fill-white dark:fill-stone-900" font-size="9" font-weight="600" font-family="'Noto Sans TC', sans-serif">嵩達精密・40號</text>
+                </svg>
+              </div>
+              <p class="mt-3 text-[11px] text-stone-500 dark:text-stone-400">
+                商家營業時間：24 小時營業（來廠或電話洽詢建議先行聯繫確認）
+              </p>
+            </div>
+
+            <!-- 電話與傳真卡片 -->
+            <div class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-900 p-5 shadow-sm grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <p class="text-xs text-stone-500 dark:text-stone-400 mb-1">行動電話（郭先生）</p>
+                <a href="tel:0928857739" class="block text-sm font-semibold text-stone-900 dark:text-stone-100 hover:text-brass-600 dark:hover:text-brass-300 transition-colors">0928-857-739</a>
+                <a href="tel:0972006877" class="block text-xs text-stone-500 dark:text-stone-400 hover:text-brass-600 mt-0.5 transition-colors">0972-006-877</a>
+              </div>
+              <div>
+                <p class="text-xs text-stone-500 dark:text-stone-400 mb-1">市話（郭小姐）</p>
+                <a href="tel:073517857" class="block text-sm font-semibold text-stone-900 dark:text-stone-100 hover:text-brass-600 dark:hover:text-brass-300 transition-colors">(07) 351-7857</a>
+                <p class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">351-9196 · 傳真 352-4834</p>
+              </div>
+            </div>
+
+            <!-- 電子信箱一鍵複製卡片 -->
+            <div class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-900 p-5 shadow-sm flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <p class="text-xs text-stone-500 dark:text-stone-400 mb-0.5">電子郵件</p>
+                <p id="contactEmail" class="text-sm font-semibold text-stone-900 dark:text-stone-100 truncate">rogerkuo0419@gmail.com</p>
+              </div>
+              <button
+                id="copyEmailBtn"
+                type="button"
+                aria-label="複製電子郵件信箱"
+                class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 text-xs font-medium text-stone-700 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-700 transition-colors"
+              >
+                <svg class="w-3.5 h-3.5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <rect x="9" y="9" width="13" height="13" rx="2"/>
+                  <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+                </svg>
+                <span>複製</span>
+              </button>
+            </div>
+
+            <!-- LINE ID 與品牌 QR 海報卡片 -->
+            <div class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-900 p-5 shadow-sm space-y-4">
+              <div class="flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <p class="text-xs text-stone-500 dark:text-stone-400 mb-0.5">LINE 詢價 ID</p>
+                  <p id="lineId" class="text-sm sm:text-base font-semibold text-stone-900 dark:text-stone-100 truncate">roger1356</p>
+                </div>
+                <button
+                  id="copyLineBtn"
+                  type="button"
+                  aria-label="複製 LINE ID"
+                  class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-medium hover:bg-emerald-700 transition-colors shadow-sm"
+                >
+                  <svg class="w-3.5 h-3.5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                    <rect x="9" y="9" width="13" height="13" rx="2"/>
+                    <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+                  </svg>
+                  <span>複製 ID</span>
+                </button>
+              </div>
+
+              <!-- 品牌客製烙印模海報預覽鈕 -->
+              <button
+                id="linePosterBtn"
+                type="button"
+                class="w-full flex items-center gap-3.5 p-2.5 rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-950 hover:border-brass-400 transition-colors text-left group"
+                aria-label="放大檢視嵩達精密客製化烙印模海報與 LINE QR Code"
+              >
+                <div class="relative shrink-0 w-14 h-[4.7rem] rounded-lg overflow-hidden bg-slate-800 border border-stone-200 dark:border-stone-700">
+                  <!-- 預設迷你品牌海報向量視覺（對應 1739432305109.jpg 配色與構圖） -->
+                  <svg class="w-full h-full" viewBox="0 0 112 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="miniPosterBg" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#2b4269"/>
+                        <stop offset="55%" stop-color="#60708a"/>
+                        <stop offset="100%" stop-color="#233759"/>
+                      </linearGradient>
+                    </defs>
+                    <rect width="112" height="150" fill="url(#miniPosterBg)"/>
+                    <polygon points="0,80 112,24 112,110 0,150" fill="#8b8e9a" fill-opacity="0.3"/>
+                    <text x="12" y="72" fill="#ffffff" font-size="18" font-weight="700" font-family="'Noto Sans TC', sans-serif">嵩達</text>
+                    <text x="12" y="92" fill="#e2e8f0" font-size="9" font-family="'Noto Sans TC', sans-serif">客製烙印模</text>
+                    <rect x="74" y="112" width="30" height="30" rx="2" fill="#ffffff"/>
+                    <rect x="78" y="116" width="8" height="8" fill="#0f172a"/>
+                    <rect x="92" y="116" width="8" height="8" fill="#0f172a"/>
+                    <rect x="78" y="130" width="8" height="8" fill="#0f172a"/>
+                    <rect x="86" y="124" width="6" height="6" rx="1" fill="#16a34a"/>
+                  </svg>
+                  <img
+                    src="1739432305109.jpg"
+                    alt="嵩達精密客製化烙印模海報與 LINE QR Code"
+                    data-asset-name="1739432305109.jpg"
+                    class="local-asset-img absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-500"
+                    onload="this.classList.remove('opacity-0'); this.classList.add('opacity-100');"
+                    onerror="this.classList.add('hidden');"
+                    loading="lazy"
+                  >
+                </div>
+                <div class="min-w-0 flex-1">
+                  <p class="text-xs sm:text-sm font-semibold text-stone-900 dark:text-stone-100 group-hover:text-brass-600 dark:group-hover:text-brass-300 transition-colors">
+                    查看官方 LINE QR Code 名片
+                  </p>
+                  <p class="text-xs text-stone-500 dark:text-stone-400 mt-0.5 leading-relaxed">
+                    點擊放大名片海報，傳圖對稿最快速。
+                  </p>
+                </div>
+              </button>
+            </div>
+
+            <!-- Facebook 粉專連結 -->
+            <a
+              href="https://www.facebook.com/sdrogerkuo/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-900 px-5 py-4 shadow-sm flex items-center justify-between gap-3 hover:border-brass-400 transition-colors group"
+            >
+              <div class="flex items-center gap-3">
+                <span class="w-9 h-9 rounded-xl bg-blue-600/10 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold text-sm">f</span>
+                <div>
+                  <p class="text-sm font-semibold text-stone-900 dark:text-stone-100 group-hover:text-brass-600 dark:group-hover:text-brass-300 transition-colors">Facebook 粉絲專頁</p>
+                  <p class="text-xs text-stone-500 dark:text-stone-400">查看更多日常加工與作品動態</p>
+                </div>
+              </div>
+              <svg class="w-4 h-4 text-stone-400 group-hover:translate-x-1 transition-transform" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+              </svg>
+            </a>
+          </div>
+
+          <!-- 右側線上詢價表單 -->
+          <div class="lg:col-span-7 rounded-3xl border border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-900 p-6 sm:p-8 shadow-sm">
+            <h3 class="text-lg sm:text-xl font-semibold text-stone-900 dark:text-stone-50 mb-1.5">填寫需求・快速估價</h3>
+            <p class="text-xs sm:text-sm text-stone-500 dark:text-stone-400 mb-6">
+              請留下您的聯絡方式與加工／客製需求，不需要非常正式，只要清楚說明我們就看得懂。
+            </p>
+
+            <form id="contactForm" class="space-y-5" novalidate>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="senderName" class="block text-xs font-medium text-stone-700 dark:text-stone-300 mb-1.5">姓名 / 公司名稱 <span class="text-rose-500">*</span></label>
+                  <input
+                    id="senderName"
+                    name="senderName"
+                    type="text"
+                    required
+                    placeholder="例如：陳小姐 / ○○烘焙坊"
+                    class="w-full px-4 py-3 rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-950 text-stone-900 dark:text-stone-100 text-sm focus:outline-none focus:ring-2 focus:ring-brass-500 focus:border-transparent transition"
+                  >
+                </div>
+
+                <div>
+                  <label for="senderPhone" class="block text-xs font-medium text-stone-700 dark:text-stone-300 mb-1.5">聯絡電話或 LINE ID <span class="text-rose-500">*</span></label>
+                  <input
+                    id="senderPhone"
+                    name="senderPhone"
+                    type="text"
+                    required
+                    placeholder="例如：0912-345-678"
+                    class="w-full px-4 py-3 rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-950 text-stone-900 dark:text-stone-100 text-sm focus:outline-none focus:ring-2 focus:ring-brass-500 focus:border-transparent transition"
+                  >
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="senderEmail" class="block text-xs font-medium text-stone-700 dark:text-stone-300 mb-1.5">電子郵件（選填）</label>
+                  <input
+                    id="senderEmail"
+                    name="senderEmail"
+                    type="email"
+                    placeholder="name@company.com"
+                    class="w-full px-4 py-3 rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-950 text-stone-900 dark:text-stone-100 text-sm focus:outline-none focus:ring-2 focus:ring-brass-500 focus:border-transparent transition"
+                  >
+                </div>
+
+                <div>
+                  <label for="topic" class="block text-xs font-medium text-stone-700 dark:text-stone-300 mb-1.5">洽詢服務項目</label>
+                  <select
+                    id="topic"
+                    name="topic"
+                    class="w-full px-4 py-3 rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-950 text-stone-900 dark:text-stone-100 text-sm focus:outline-none focus:ring-2 focus:ring-brass-500 focus:border-transparent transition"
+                  >
+                    <option value="沖壓模座與模具製作維修">沖壓模座與模具製作維修</option>
+                    <option value="精密機械與設備零件加工">精密機械／自動化設備零件加工</option>
+                    <option value="CNC 精緻雕刻與客製印模">CNC 精緻雕刻與客製化印模</option>
+                    <option value="出口棧板專用高功率印模">出口棧板專用高功率印模</option>
+                    <option value="其他報價與合作洽詢">其他報價與技術諮詢</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="message" class="block text-xs font-medium text-stone-700 dark:text-stone-300 mb-1.5">需求說明（尺寸、材質、數量或交期） <span class="text-rose-500">*</span></label>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="5"
+                  required
+                  placeholder="例如：想製作直徑 5cm 的雞蛋糕烙印模 1 組（含插電式加熱器），預計印製品牌 LOGO..."
+                  class="w-full px-4 py-3 rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-950 text-stone-900 dark:text-stone-100 text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-brass-500 focus:border-transparent transition resize-y"
+                ></textarea>
+              </div>
+
+              <!-- 驗證錯誤／送出結果提示框 -->
+              <div id="formFeedback" class="hidden rounded-xl px-4 py-3 text-xs sm:text-sm leading-relaxed" role="status" aria-live="polite"></div>
+
+              <div class="flex flex-col sm:flex-row sm:items-center gap-3 pt-1">
+                <button
+                  id="submitBtn"
+                  type="submit"
+                  class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-stone-900 dark:bg-stone-100 text-stone-50 dark:text-stone-900 text-sm font-medium hover:bg-stone-700 dark:hover:bg-stone-300 transition-colors shadow-sm disabled:opacity-60"
+                >
+                  <span id="submitBtnText">送出詢價需求</span>
+                  <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/>
+                  </svg>
+                </button>
+
+                <button
+                  id="mailtoDraftBtn"
+                  type="button"
+                  class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-950 text-stone-700 dark:text-stone-200 text-sm font-medium hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors"
+                >
+                  <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                  </svg>
+                  <span>改用信箱軟體寄出</span>
+                </button>
+              </div>
+              <p class="text-[11px] text-stone-500 dark:text-stone-400">
+                說明：本網頁目前為前端展示模式，按下「送出詢價需求」後會為您產生詢價摘要；也可直接點擊「改用信箱軟體寄出」或加入 LINE（roger1356）傳圖聯繫。
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 頁尾 (Footer) ==================== -->
+  <footer class="border-t border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-950 py-10">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500 dark:text-stone-400">
+      <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
+        <span class="font-semibold text-stone-800 dark:text-stone-200">嵩達精密有限公司</span>
+        <span class="hidden sm:inline text-stone-300 dark:text-stone-700">|</span>
+        <span>統編 76365182 · 高雄市楠梓區興楠路 15 巷 40 號</span>
+      </div>
+
+      <div class="flex items-center gap-5">
+        <a href="#works" class="hover:text-stone-900 dark:hover:text-stone-100 transition-colors">核心服務</a>
+        <a href="#gallery" class="hover:text-stone-900 dark:hover:text-stone-100 transition-colors">成品實績</a>
+        <a href="#contact" class="hover:text-stone-900 dark:hover:text-stone-100 transition-colors">聯絡我們</a>
+        <a href="#home" class="inline-flex items-center gap-1 hover:text-stone-900 dark:hover:text-stone-100 transition-colors">
+          回到頂部 ↑
+        </a>
+      </div>
+    </div>
+    <p class="mt-4 text-center text-[11px] text-stone-400 dark:text-stone-500">
+      © 2026 嵩達精密有限公司. 保留所有權利。
+    </p>
+  </footer>
+
+  <!-- ==================== 服務詳情彈出視窗 (Service Modal) ==================== -->
+  <div
+    id="serviceModal"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+    <div id="modalBackdrop" class="absolute inset-0 bg-stone-950/75 backdrop-blur-sm"></div>
+    <div class="relative z-10 w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-3xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 shadow-2xl">
+      <!-- 頂部視覺橫幅 -->
+      <div id="modalBanner" class="relative h-48 sm:h-56 w-full flex items-center justify-center border-b border-stone-200 dark:border-stone-800 overflow-hidden bg-stone-900">
+        <div id="modalArtwork" class="w-full h-full flex items-center justify-center"></div>
+        <button
+          id="modalCloseBtn"
+          type="button"
+          aria-label="關閉視窗"
+          class="absolute top-3.5 right-3.5 w-10 h-10 rounded-xl bg-white/90 dark:bg-stone-950/85 border border-stone-200 dark:border-stone-700 text-stone-700 dark:text-stone-200 hover:bg-white flex items-center justify-center shadow-sm transition-colors"
+        >
+          <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- 內容區域 -->
+      <div class="p-6 sm:p-7 space-y-5">
+        <div>
+          <p id="modalMeta" class="text-xs font-medium text-brass-600 dark:text-brass-300 mb-1"></p>
+          <h3 id="modalTitle" class="text-xl sm:text-2xl font-bold tracking-tight text-stone-900 dark:text-stone-50"></h3>
+          <p id="modalDesc" class="mt-2.5 text-sm leading-relaxed text-stone-600 dark:text-stone-400"></p>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-stone-500 dark:text-stone-400 mb-2.5">服務亮點與規格</h4>
+          <ul id="modalHighlights" class="space-y-2 text-sm text-stone-700 dark:text-stone-300"></ul>
+        </div>
+
+        <div id="modalTags" class="flex flex-wrap gap-1.5"></div>
+
+        <div class="pt-3 border-t border-stone-200 dark:border-stone-800 flex flex-col sm:flex-row gap-2.5 justify-end">
+          <button
+            id="modalSecondaryClose"
+            type="button"
+            class="px-5 py-2.5 rounded-xl border border-stone-200 dark:border-stone-700 text-sm font-medium text-stone-700 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors"
+          >
+            關閉
+          </button>
+          <button
+            id="modalInquiryBtn"
+            type="button"
+            class="px-5 py-2.5 rounded-xl bg-stone-900 dark:bg-stone-100 text-stone-50 dark:text-stone-900 text-sm font-medium hover:bg-stone-700 dark:hover:bg-stone-300 transition-colors"
+          >
+            選擇此項目並詢價
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 成品放大檢視燈箱 (Lightbox) ==================== -->
+  <div
+    id="lightboxModal"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightboxTitle"
+  >
+    <div id="lightboxBackdrop" class="absolute inset-0 bg-stone-950/85 backdrop-blur-sm"></div>
+    <div class="relative z-10 w-full max-w-2xl max-h-[92vh] flex flex-col overflow-hidden rounded-3xl border border-stone-200/80 dark:border-stone-800 bg-white dark:bg-stone-900 shadow-2xl">
+      <div class="relative w-full h-[50vh] min-h-[260px] max-h-[460px] bg-stone-100 dark:bg-stone-950 flex items-center justify-center overflow-hidden">
+        <!-- 底層：高品質成品向量視覺 -->
+        <div id="lightboxArtwork" class="absolute inset-0 flex items-center justify-center"></div>
+        <!-- 上層：本機真實照片（存在時無縫淡入覆蓋） -->
+        <img id="lightboxImg" src="" alt="" class="absolute inset-0 w-full h-full object-contain bg-stone-950/90 opacity-0 transition-opacity duration-300">
+
+        <button
+          id="lightboxCloseBtn"
+          type="button"
+          aria-label="關閉照片檢視視窗"
+          class="absolute top-3.5 right-3.5 z-20 w-10 h-10 rounded-xl bg-white/95 dark:bg-stone-950/90 border border-stone-200 dark:border-stone-700 text-stone-800 dark:text-stone-100 hover:bg-white flex items-center justify-center shadow-sm transition-colors"
+        >
+          <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+
+        <button
+          id="lightboxPrevBtn"
+          type="button"
+          aria-label="上一張成品"
+          class="absolute left-3.5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/90 dark:bg-stone-950/85 border border-stone-200 dark:border-stone-700 text-stone-800 dark:text-stone-100 hover:bg-white flex items-center justify-center shadow-sm transition-colors"
+        >
+          <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+          </svg>
+        </button>
+
+        <button
+          id="lightboxNextBtn"
+          type="button"
+          aria-label="下一張成品"
+          class="absolute right-3.5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/90 dark:bg-stone-950/85 border border-stone-200 dark:border-stone-700 text-stone-800 dark:text-stone-100 hover:bg-white flex items-center justify-center shadow-sm transition-colors"
+        >
+          <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-stone-200 dark:border-stone-800">
+        <div class="min-w-0">
+          <p id="lightboxMeta" class="text-xs font-medium text-brass-600 dark:text-brass-300 mb-1"></p>
+          <h3 id="lightboxTitle" class="text-lg font-bold tracking-tight text-stone-900 dark:text-stone-50"></h3>
+          <p id="lightboxDesc" class="text-xs sm:text-sm text-stone-600 dark:text-stone-400 mt-1 leading-relaxed"></p>
+        </div>
+        <button
+          id="lightboxInquiryBtn"
+          type="button"
+          class="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-stone-900 dark:bg-stone-100 text-stone-50 dark:text-stone-900 text-xs sm:text-sm font-medium hover:bg-stone-700 dark:hover:bg-stone-300 transition-colors"
+        >
+          洽詢類似款式
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 輕量通知橫幅 (Toast) ==================== -->
+  <div
+    id="toastBanner"
+    class="pointer-events-none fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] px-5 py-3 rounded-2xl bg-stone-900 dark:bg-stone-100 text-stone-50 dark:text-stone-900 text-xs sm:text-sm font-medium shadow-xl opacity-0 translate-y-3 transition-all duration-300 max-w-[92vw] text-center"
+    role="status"
+    aria-live="polite"
+  ></div>
+
+  <!-- ==================== 核心互動腳本 ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /**
+       * 核心三大服務資料設定（供詳情彈出視窗與表單連動使用）
+       */
+      var SERVICE_DETAILS = {
+        mold: {
+          title: '沖壓模座與模具製作',
+          meta: '核心服務 01 · 模具製造與維護',
+          topicValue: '沖壓模座與模具製作維修',
+          description:
+            '創立於 1980 年累積超過四十五年實務經驗，專精於各式沖壓模座、華司模座與導柱座之開發、維修保養，並承接連續／單沖模具設計製造及代工生產。',
+          highlights: [
+            '各式沖床模座、導柱座、華司模座依圖面高精度加工與組裝。',
+            '提供模具異常診斷、破損維修與精密研磨翻修延長壽命。',
+            '配合小批量打樣與長期穩定沖壓代工生產服務。',
+          ],
+          tags: ['沖床模座', '導柱座', '華司模座', '模座維修', '沖壓代工'],
+          bannerClass: 'bg-gradient-to-br from-stone-800 via-stone-900 to-stone-950 blueprint-grid p-6',
+          svg:
+            '<svg class="w-full h-full max-w-[300px]" viewBox="0 0 260 180" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+            '<rect x="28" y="120" width="204" height="28" rx="4" fill="#3f3f46" stroke="#a8a29e" stroke-width="1.2"/>' +
+            '<rect x="40" y="42" width="180" height="24" rx="4" fill="#3f3f46" stroke="#d6d3d1" stroke-width="1.2"/>' +
+            '<rect x="52" y="28" width="14" height="106" rx="3" fill="#d6d3d1"/>' +
+            '<rect x="194" y="28" width="14" height="106" rx="3" fill="#d6d3d1"/>' +
+            '<rect x="46" y="66" width="26" height="20" rx="2" fill="#dabb78"/>' +
+            '<rect x="188" y="66" width="26" height="20" rx="2" fill="#dabb78"/>' +
+            '<rect x="102" y="66" width="56" height="26" rx="2" fill="#44403c" stroke="#dabb78" stroke-width="1.3"/>' +
+            '<rect x="108" y="96" width="44" height="24" rx="2" fill="#292524" stroke="#a8a29e"/>' +
+            '<text x="130" y="164" text-anchor="middle" fill="#e9d6ad" font-size="10" font-family="monospace" letter-spacing="1.5">PRECISION DIE SET</text></svg>',
+        },
+        machining: {
+          title: '精密機械與設備加工',
+          meta: '核心服務 02 · 自動化零件製造',
+          topicValue: '精密機械與設備零件加工',
+          description:
+            '2017 年起投入自動化設備精密零件加工，配備多道研磨與銑削製程，穩定供應工業設備與機械五金製造所需的客製金屬零組件。',
+          highlights: [
+            '各式平面研磨、圓柱研磨，確保工件平面度與尺寸公差穩定。',
+            '龍門銑床加工、CNC 搪孔與鑽孔攻牙，支援多元金屬材料。',
+            '工廠直接溝通工程圖面，交期透明、品質嚴格把關。',
+          ],
+          tags: ['平面研磨', '圓柱研磨', '龍門銑床', 'CNC 搪孔', '自動化零件'],
+          bannerClass: 'bg-gradient-to-br from-slate-800 via-stone-900 to-slate-950 blueprint-grid p-6',
+          svg:
+            '<svg class="w-full h-full max-w-[300px]" viewBox="0 0 260 180" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+            '<rect x="108" y="16" width="44" height="32" rx="4" fill="#cbd5e1"/>' +
+            '<path d="M116 48H144L138 66H122L116 48Z" fill="#94a3b8"/>' +
+            '<rect x="125" y="66" width="10" height="34" rx="1.5" fill="#dabb78"/>' +
+            '<rect x="44" y="100" width="172" height="34" rx="3" fill="#334155" stroke="#94a3b8" stroke-width="1.3"/>' +
+            '<circle cx="80" cy="117" r="9" fill="#0f172a" stroke="#dabb78" stroke-width="1.4"/>' +
+            '<circle cx="180" cy="117" r="9" fill="#0f172a" stroke="#dabb78" stroke-width="1.4"/>' +
+            '<rect x="24" y="134" width="212" height="14" rx="2" fill="#475569"/>' +
+            '<text x="130" y="166" text-anchor="middle" fill="#cbd5e1" font-size="10" font-family="monospace" letter-spacing="1.5">CNC MILLING · GRINDING</text></svg>',
+        },
+        engraving: {
+          title: 'CNC 精緻雕刻與客製印模',
+          meta: '核心服務 03 · 客製化黃銅雕刻',
+          topicValue: 'CNC 精緻雕刻與客製印模',
+          description:
+            '自有工廠直營 CNC 精雕，從烘焙糕點烙印模、企業活動蛋糕印記，到出口木棧板專用高功率檢疫印模，少量一件即可承製。',
+          highlights: [
+            '烘焙糕點烙印模（雞蛋糕、吐司、刈包、輕乳酪），專業修圖防止暈開糊化。',
+            '出口棧板專用高功率印模（支援 ISPM-15 / TW-KH063 HT 深雕銅頭）。',
+            '插電式加熱器正常使用下電熱芯享一個月免費換新保固；完成前試印確認。',
+          ],
+          tags: ['糕點烙印模', '出口棧板高功率', '皂章 / 鋼印', '皮雕木作烙印', '金屬銘牌'],
+          bannerClass: 'bg-zinc-900',
+          image: 'LINE_ALBUM_20210325 成品區_261221_22.jpg',
+          svg: buildGallerySvg('agu-pancake', 'modal'),
+        },
+      };
+
+      /**
+       * 依照各作品特色繪製專屬高質感向量插畫（ID 加上 scope 前綴避免 SVG 漸層衝突）
+       */
+      function buildGallerySvg(id, scope) {
+        var p = scope + '_' + id + '_';
+        switch (id) {
+          case 'agu-pancake':
+            return (
+              '<svg class="w-full h-full object-cover" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+              '<defs><linearGradient id="' + p + 'c" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f3c677"/><stop offset="100%" stop-color="#d99441"/></linearGradient></defs>' +
+              '<rect width="400" height="300" fill="#27272a"/>' +
+              '<rect x="24" y="30" width="352" height="240" rx="34" fill="#18181b" stroke="#3f3f46" stroke-width="2"/>' +
+              '<g opacity="0.82" transform="translate(92,26) scale(0.74)"><rect x="0" y="0" width="256" height="126" rx="63" fill="url(#' + p + 'c)"/>' +
+              '<text x="128" y="60" text-anchor="middle" fill="#6b3410" font-size="22" font-weight="700" font-family="Inter,sans-serif" letter-spacing="2">A GU PANCAKE</text>' +
+              '<text x="128" y="92" text-anchor="middle" fill="#6b3410" font-size="24" font-weight="700" font-family="Noto Sans TC,sans-serif" letter-spacing="3">雞蛋糕專売店</text></g>' +
+              '<g transform="translate(52,118)"><rect x="0" y="16" width="276" height="136" rx="68" fill="#b47329"/>' +
+              '<rect x="0" y="0" width="276" height="136" rx="68" fill="url(#' + p + 'c)" stroke="#fde68a" stroke-width="1"/>' +
+              '<ellipse cx="116" cy="36" rx="26" ry="16" stroke="#5c2808" stroke-width="2.2" transform="rotate(-12 116 36)"/>' +
+              '<ellipse cx="158" cy="38" rx="26" ry="16" stroke="#5c2808" stroke-width="2.2" transform="rotate(14 158 38)"/>' +
+              '<text x="138" y="82" text-anchor="middle" fill="#5c2808" font-size="22" font-weight="700" font-family="Inter,sans-serif" letter-spacing="2">A GU PANCAKE</text>' +
+              '<text x="138" y="112" text-anchor="middle" fill="#5c2808" font-size="24" font-weight="700" font-family="Noto Sans TC,sans-serif" letter-spacing="4">雞蛋糕專売店</text></g></svg>'
+            );
+
+          case 'wait-egg':
+            return (
+              '<svg class="w-full h-full object-cover" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+              '<defs><linearGradient id="' + p + 'bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f5f0ea"/><stop offset="100%" stop-color="#e7ddd2"/></linearGradient>' +
+              '<linearGradient id="' + p + 'ck" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#d78e59"/><stop offset="100%" stop-color="#b46a39"/></linearGradient></defs>' +
+              '<rect width="400" height="300" fill="url(#' + p + 'bg)"/>' +
+              '<ellipse cx="200" cy="245" rx="168" ry="62" fill="#d6d3d1" stroke="#78716c" stroke-width="5"/>' +
+              '<ellipse cx="200" cy="248" rx="154" ry="52" fill="#a8a29e" fill-opacity="0.35"/>' +
+              '<g transform="translate(64,122) rotate(-6 136 60)">' +
+              '<rect x="0" y="20" width="272" height="122" rx="61" fill="#f0d9b5" stroke="#b46a39" stroke-width="1"/>' +
+              '<rect x="0" y="0" width="272" height="118" rx="59" fill="url(#' + p + 'ck)" stroke="#eec39a" stroke-width="1"/>' +
+              '<text x="136" y="64" text-anchor="middle" fill="#2d1609" font-size="38" font-weight="700" font-family="Noto Sans TC,sans-serif" letter-spacing="4">燒蛋6勒</text>' +
+              '<text x="136" y="96" text-anchor="middle" fill="#2d1609" font-size="14" font-weight="800" font-family="Inter,sans-serif" letter-spacing="2">WAIT EGG A MINUTE</text></g></svg>'
+            );
+
+          case 'fat-agu':
+            return (
+              '<svg class="w-full h-full object-cover" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+              '<defs><linearGradient id="' + p + 'ck" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f2cd91"/><stop offset="100%" stop-color="#d79e54"/></linearGradient></defs>' +
+              '<rect width="400" height="300" fill="#27272a"/>' +
+              '<rect x="30" y="0" width="340" height="300" fill="#3f3f46" fill-opacity="0.45"/>' +
+              '<g transform="translate(88,18) rotate(5 112 52) scale(0.84)">' +
+              '<rect x="0" y="16" width="248" height="106" rx="53" fill="#c78b43"/>' +
+              '<rect x="0" y="0" width="248" height="106" rx="53" fill="url(#' + p + 'ck)"/>' +
+              '<text x="124" y="54" text-anchor="middle" fill="#6d3a15" font-size="34" font-weight="700" font-family="Noto Sans TC,sans-serif" letter-spacing="8">胖阿咕</text>' +
+              '<text x="124" y="84" text-anchor="middle" fill="#6d3a15" font-size="14" font-weight="600" font-family="Noto Sans TC,sans-serif" letter-spacing="1.5">#少吃一顆不會瘦</text></g>' +
+              '<g transform="translate(36,130) rotate(8 140 65)">' +
+              '<rect x="0" y="20" width="290" height="126" rx="63" fill="#b77b34"/>' +
+              '<rect x="0" y="0" width="290" height="126" rx="63" fill="url(#' + p + 'ck)" stroke="#fef3c7" stroke-width="1"/>' +
+              '<text x="145" y="64" text-anchor="middle" fill="#6b3713" font-size="40" font-weight="700" font-family="Noto Sans TC,sans-serif" letter-spacing="10">胖阿咕</text>' +
+              '<line x1="48" y1="84" x2="54" y2="100" stroke="#6b3713" stroke-width="4" stroke-linecap="round"/>' +
+              '<text x="145" y="98" text-anchor="middle" fill="#6b3713" font-size="16" font-weight="600" font-family="Noto Sans TC,sans-serif" letter-spacing="1.5">#少吃一顆不會瘦</text>' +
+              '<line x1="242" y1="84" x2="236" y2="100" stroke="#6b3713" stroke-width="4" stroke-linecap="round"/></g></svg>'
+            );
+
+          case 'micron-cake':
+            var cups = [
+              { x: 96, y: 84, s: 0.66 }, { x: 204, y: 80, s: 0.66 }, { x: 308, y: 84, s: 0.66 },
+              { x: 130, y: 146, s: 0.8 }, { x: 266, y: 144, s: 0.8 },
+              { x: 88, y: 222, s: 0.96 }, { x: 204, y: 220, s: 1.0 }, { x: 320, y: 224, s: 0.96 }
+            ];
+            var cupsHtml = cups.map(function (c) {
+              return (
+                '<g transform="translate(' + c.x + ',' + c.y + ') scale(' + c.s + ')">' +
+                '<ellipse cx="0" cy="24" rx="52" ry="42" fill="#f3dfc0" stroke="#78350f" stroke-width="2.5"/>' +
+                '<circle cx="0" cy="0" r="48" fill="url(#' + p + 'dm)"/>' +
+                '<text x="0" y="6" text-anchor="middle" fill="#5c2808" font-size="18" font-weight="700" font-family="Inter,sans-serif" font-style="italic" transform="rotate(-12)">Micron</text>' +
+                '<circle cx="0" cy="0" r="50" fill="#ffffff" fill-opacity="0.16" stroke="#ffffff" stroke-opacity="0.65" stroke-width="2"/>' +
+                '<ellipse cx="-18" cy="-20" rx="14" ry="8" fill="#ffffff" fill-opacity="0.4" transform="rotate(-25 -18 -20)"/></g>'
+              );
+            }).join('');
+            return (
+              '<svg class="w-full h-full object-cover" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+              '<defs><radialGradient id="' + p + 'dm" cx="42%" cy="35%" r="65%"><stop offset="0%" stop-color="#e5aa73"/><stop offset="100%" stop-color="#b8763e"/></radialGradient></defs>' +
+              '<rect width="400" height="300" fill="#7c4f2b"/>' +
+              cupsHtml +
+              '</svg>'
+            );
+
+          case 'exi-flower':
+            var flowers = [
+              { x: 108, y: 80 }, { x: 266, y: 68 }, { x: 196, y: 184 }, { x: 64, y: 242 }, { x: 336, y: 224 }
+            ];
+            var fHtml = flowers.map(function (f) {
+              return (
+                '<g transform="translate(' + f.x + ',' + f.y + ') rotate(34)">' +
+                '<circle cx="0" cy="14" r="54" fill="#fffbeb" stroke="#e7e5e4" stroke-width="1"/>' +
+                '<circle cx="0" cy="0" r="54" fill="url(#' + p + 'tp)"/>' +
+                '<g fill="#8c300f">' +
+                '<circle cx="-13" cy="-13" r="20"/><circle cx="13" cy="-13" r="20"/>' +
+                '<circle cx="-13" cy="13" r="20"/><circle cx="13" cy="13" r="20"/></g>' +
+                '<text x="0" y="9" text-anchor="middle" fill="#e6a357" font-size="26" font-weight="800" font-family="Inter,sans-serif" letter-spacing="2">EXI</text></g>'
+              );
+            }).join('');
+            return (
+              '<svg class="w-full h-full object-cover" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+              '<defs><radialGradient id="' + p + 'tp" cx="50%" cy="45%" r="55%"><stop offset="0%" stop-color="#e39d4e"/><stop offset="100%" stop-color="#bd6c28"/></radialGradient></defs>' +
+              '<rect width="400" height="300" fill="#f3f1eb"/>' +
+              fHtml +
+              '</svg>'
+            );
+
+          case 'longevity-peach':
+            var peaches = [
+              { x: 68, y: 74, r: -10 }, { x: 184, y: 120, r: 65 }, { x: 318, y: 82, r: 108 },
+              { x: 86, y: 226, r: -18 }, { x: 248, y: 234, r: -4 }
+            ];
+            var pHtml = peaches.map(function (pt) {
+              return (
+                '<g transform="translate(' + pt.x + ',' + pt.y + ') rotate(' + pt.r + ')">' +
+                '<circle cx="0" cy="14" r="54" fill="#fffbeb" stroke="#e7e5e4" stroke-width="1"/>' +
+                '<circle cx="0" cy="0" r="54" fill="url(#' + p + 'pk)"/>' +
+                '<path d="M0 -30C18 -14 26 2 18 18C12 28 -12 28 -18 18C-26 2 -18 -14 0 -30Z" stroke="#421c08" stroke-width="2.4" fill="none"/>' +
+                '<path d="M-32 14Q-12 26 0 22Q12 26 32 14" stroke="#421c08" stroke-width="2.2" fill="none" stroke-linecap="round"/>' +
+                '<text x="0" y="10" text-anchor="middle" fill="#421c08" font-size="24" font-weight="700" font-family="Noto Sans TC,serif">壽</text></g>'
+              );
+            }).join('');
+            return (
+              '<svg class="w-full h-full object-cover" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+              '<defs><radialGradient id="' + p + 'pk" cx="50%" cy="45%" r="55%"><stop offset="0%" stop-color="#e9aa61"/><stop offset="100%" stop-color="#c37b36"/></radialGradient></defs>' +
+              '<rect width="400" height="300" fill="#f5f3ec"/>' +
+              pHtml +
+              '</svg>'
+            );
+
+          case 'bread-toast':
+            return (
+              '<svg class="w-full h-full object-cover" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+              '<defs><linearGradient id="' + p + 'sd" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e7b67b"/><stop offset="100%" stop-color="#c48647"/></linearGradient>' +
+              '<linearGradient id="' + p + 'tp" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f7ebd2"/><stop offset="100%" stop-color="#ebd1a6"/></linearGradient></defs>' +
+              '<rect width="400" height="300" fill="#292524"/>' +
+              '<polygon points="0,248 400,224 400,300 0,300" fill="#1c1917"/>' +
+              /* 後排方吐司 */
+              '<g transform="translate(242,40) scale(0.76)"><rect x="0" y="34" width="142" height="148" rx="18" fill="url(#' + p + 'sd)"/>' +
+              '<path d="M8 38L32 8H116L138 38Z" fill="url(#' + p + 'tp)"/>' +
+              '<text x="98" y="156" text-anchor="middle" fill="#6d3311" font-size="36" font-weight="700" font-family="Noto Sans TC,serif">麥包</text></g>' +
+              /* 中間主方吐司 */
+              '<g transform="translate(134,58) scale(0.9)"><rect x="0" y="38" width="150" height="162" rx="22" fill="url(#' + p + 'sd)"/>' +
+              '<path d="M8 44L34 10H122L144 44Z" fill="url(#' + p + 'tp)"/>' +
+              '<text x="106" y="170" text-anchor="middle" fill="#6d3311" font-size="38" font-weight="700" font-family="Noto Sans TC,serif">麥包</text></g>' +
+              /* 前左主方吐司 */
+              '<g transform="translate(10,56)"><rect x="0" y="42" width="160" height="184" rx="24" fill="url(#' + p + 'sd)" stroke="#f5e1bd" stroke-width="1"/>' +
+              '<path d="M10 48L36 10H134L154 48Z" fill="url(#' + p + 'tp)"/>' +
+              '<text x="114" y="190" text-anchor="middle" fill="#682d0d" font-size="40" font-weight="700" font-family="Noto Sans TC,serif">麥包</text></g></svg>'
+            );
+
+          case 'brothers-bun':
+            return (
+              '<svg class="w-full h-full object-cover" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+              '<defs><radialGradient id="' + p + 'bn" cx="45%" cy="35%" r="65%"><stop offset="0%" stop-color="#f7f4eb"/><stop offset="100%" stop-color="#ddd5c3"/></radialGradient></defs>' +
+              '<rect width="400" height="300" fill="#cbd5e1"/>' +
+              '<polygon points="0,0 74,0 56,300 0,300" fill="#b48a3e" fill-opacity="0.72"/>' +
+              /* 右側 B 字刈包 */
+              '<g transform="translate(262,158) rotate(-8)">' +
+              '<path d="M-64 46C-72 -18 -56 -72 0 -72C56 -72 72 -18 64 46C40 58 -40 58 -64 46Z" fill="url(#' + p + 'bn)" stroke="#c7bead" stroke-width="1.5"/>' +
+              '<text x="0" y="20" text-anchor="middle" fill="#5e2c0a" font-size="76" font-weight="700" font-style="italic" font-family="Georgia,serif">B</text></g>' +
+              /* 左側徽章刈包 */
+              '<g transform="translate(158,176) rotate(-10)">' +
+              '<path d="M-68 50C-76 -16 -58 -72 0 -72C58 -72 76 -16 68 50C40 64 -40 64 -68 50Z" fill="url(#' + p + 'bn)" stroke="#c7bead" stroke-width="1.5"/>' +
+              '<polygon points="0,-48 34,-28 24,20 0,38 -24,20 -34,-28" fill="none" stroke="#4f2309" stroke-width="3.2"/>' +
+              '<rect x="-28" y="-4" width="56" height="18" rx="3" fill="#4f2309"/>' +
+              '<text x="0" y="9" text-anchor="middle" fill="#f7f4eb" font-size="11" font-weight="800" font-style="italic" font-family="Georgia,serif" letter-spacing="0.5">Brothers</text>' +
+              '<text x="0" y="-14" text-anchor="middle" fill="#4f2309" font-size="20" font-weight="700" font-style="italic" font-family="Georgia,serif">B</text></g></svg>'
+            );
+
+          case 'line-poster':
+            return (
+              '<svg class="w-full h-full object-contain" viewBox="0 0 360 480" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+              '<defs><linearGradient id="' + p + 'bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2b4269"/><stop offset="45%" stop-color="#60708a"/><stop offset="72%" stop-color="#d8b8aa"/><stop offset="100%" stop-color="#233759"/></linearGradient></defs>' +
+              '<rect width="360" height="480" fill="url(#' + p + 'bg)"/>' +
+              '<polygon points="0,240 280,100 360,100 360,340 120,480 0,480" fill="#526078" fill-opacity="0.45"/>' +
+              '<text x="42" y="242" fill="#ffffff" font-size="60" font-weight="700" font-family="Noto Sans TC,sans-serif" letter-spacing="6">嵩達精密</text>' +
+              '<text x="46" y="294" fill="#f1f5f9" font-size="22" font-weight="500" font-family="Noto Sans TC,sans-serif" letter-spacing="4">客製化烙印模</text>' +
+              '<text x="236" y="346" fill="#e2e8f0" font-size="24" font-weight="500" font-family="Noto Sans TC,sans-serif" letter-spacing="8">專業</text>' +
+              '<rect x="242" y="362" width="96" height="96" rx="6" fill="#ffffff"/>' +
+              '<rect x="252" y="372" width="22" height="22" fill="#0f172a"/><rect x="256" y="376" width="14" height="14" fill="#fff"/><rect x="260" y="380" width="6" height="6" fill="#0f172a"/>' +
+              '<rect x="306" y="372" width="22" height="22" fill="#0f172a"/><rect x="310" y="376" width="14" height="14" fill="#fff"/><rect x="314" y="380" width="6" height="6" fill="#0f172a"/>' +
+              '<rect x="252" y="426" width="22" height="22" fill="#0f172a"/><rect x="256" y="430" width="14" height="14" fill="#fff"/><rect x="260" y="434" width="6" height="6" fill="#0f172a"/>' +
+              '<rect x="282" y="402" width="16" height="16" rx="3" fill="#16a34a"/>' +
+              '<text x="130" y="420" fill="#e2e8f0" font-size="14" font-family="monospace">LINE: roger1356</text>' +
+              '<text x="130" y="442" fill="#cbd5e1" font-size="12" font-family="monospace">0928-857-739</text></svg>'
+            );
+
+          default:
+            return '';
+        }
+      }
+
+      /**
+       * 客製化烙印模 8 件成品實績清單（對應使用者上傳原檔名）
+       */
+      var GALLERY_ITEMS = [
+        {
+          id: 'agu-pancake',
+          file: 'LINE_ALBUM_20210325 成品區_261221_22.jpg',
+          category: 'pastry',
+          categoryLabel: '糕點蛋糕',
+          title: 'A GU PANCAKE 雞蛋糕',
+          desc: '精細雙圖示搭配中英文字體，烙印邊緣清晰乾淨、無毛邊糊化。',
+        },
+        {
+          id: 'wait-egg',
+          file: 'LINE_ALBUM_20210325 成品區_261221_21.jpg',
+          category: 'pastry',
+          categoryLabel: '糕點蛋糕',
+          title: '燒蛋6勒 特色蛋糕',
+          desc: '飽和高對比深色顯色，保留手繪插畫粗細筆觸與底部英文細字。',
+        },
+        {
+          id: 'fat-agu',
+          file: 'LINE_ALBUM_20210325 成品區_261221_20.jpg',
+          category: 'pastry',
+          categoryLabel: '糕點蛋糕',
+          title: '胖阿咕 標語雞蛋糕',
+          desc: '小字級標語「#少吃一顆不會瘦」筆畫分明，適合連續批量烙印。',
+        },
+        {
+          id: 'micron-cake',
+          file: 'LINE_ALBUM_20210325 成品區_261221_16.jpg',
+          category: 'brand',
+          categoryLabel: '企業活動',
+          title: 'Micron 企業客製蛋糕',
+          desc: '企業識別圖案批量製作，每顆成品顯色位置與深淺高度一致。',
+        },
+        {
+          id: 'exi-flower',
+          file: 'LINE_ALBUM_20210325 成品區_261221_17.jpg',
+          category: 'brand',
+          categoryLabel: '企業活動',
+          title: 'EXI 花形反白蛋糕',
+          desc: '大面積均勻發色反白工藝，中心英文字母留白俐落具質感。',
+        },
+        {
+          id: 'longevity-peach',
+          file: 'LINE_ALBUM_20210325 成品區_261221_18.jpg',
+          category: 'brand',
+          categoryLabel: '企業活動',
+          title: '壽桃祝賀 輕乳酪蛋糕',
+          desc: '細緻線條勾勒壽桃與書法「壽」字，適合節慶伴手禮與祝壽活動。',
+        },
+        {
+          id: 'bread-toast',
+          file: 'LINE_ALBUM_20210325 成品區_261221_19.jpg',
+          category: 'bread',
+          categoryLabel: '烘焙麵點',
+          title: '麥包 方形吐司烙印',
+          desc: '專為蓬鬆軟質表皮調整雕刻深度，立體方吐司側面完整顯影。',
+        },
+        {
+          id: 'brothers-bun',
+          file: 'LINE_ALBUM_20210325 成品區_261221_23.jpg',
+          category: 'bread',
+          categoryLabel: '烘焙麵點',
+          title: 'Brothers 刈包／麵點',
+          desc: '高難度複雜球團圖徽與大字體呈現，展現細微銅模雕刻精度。',
+        },
+      ];
+
+      /**
+       * 官方 LINE 名片海報燈箱資料
+       */
+      var LINE_POSTER_ITEM = {
+        id: 'line-poster',
+        file: '1739432305109.jpg',
+        categoryLabel: '官方聯絡資訊',
+        title: '嵩達精密 — 客製化烙印模 / LINE QR Code',
+        desc: '搜尋 LINE ID：roger1356 或撥打 0928-857-739 即可傳圖詢價。',
+        topicValue: 'CNC 精緻雕刻與客製印模',
+      };
+
+      var localPreviewMap = {};
+      var currentFilter = 'all';
+      var activeLightboxList = [];
+      var activeLightboxIndex = 0;
+      var activeServiceTopic = '';
+      var toastTimer = null;
+
+      function resolveAssetSrc(filename) {
+        return localPreviewMap[filename] || filename;
+      }
+
+      /**
+       * 顯示非阻斷式 Toast 提示橫幅
+       */
+      function showToast(message) {
+        var toast = document.getElementById('toastBanner');
+        if (!toast) return;
+        toast.textContent = message;
+        toast.classList.remove('opacity-0', 'translate-y-3');
+        toast.classList.add('opacity-100', 'translate-y-0');
+        if (toastTimer) window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(function () {
+          toast.classList.remove('opacity-100', 'translate-y-0');
+          toast.classList.add('opacity-0', 'translate-y-3');
+        }, 2800);
+      }
+
+      /**
+       * 安全複製文字至剪貼簿（使用 execCommand 以相容內嵌預覽環境）
+       */
+      function copyText(text, label) {
+        try {
+          var temp = document.createElement('textarea');
+          temp.value = text;
+          temp.setAttribute('readonly', '');
+          temp.style.position = 'fixed';
+          temp.style.top = '-9999px';
+          document.body.appendChild(temp);
+          temp.select();
+          temp.setSelectionRange(0, temp.value.length);
+          var ok = document.execCommand('copy');
+          document.body.removeChild(temp);
+          if (ok) {
+            showToast('已複製 ' + label + '：' + text);
+          } else {
+            showToast('請手動複製 ' + label + '：' + text);
+          }
+        } catch (err) {
+          showToast('請手動複製 ' + label + '：' + text);
+        }
+      }
+
+      /**
+       * 初始化所有網頁互動事件
+       */
+      function initApp() {
+        /* 1. 深淺色主題切換 */
+        var themeToggleBtn = document.getElementById('themeToggleBtn');
+        if (themeToggleBtn) {
+          themeToggleBtn.addEventListener('click', function () {
+            var isDark = document.documentElement.classList.toggle('dark');
+            try {
+              localStorage.setItem('sd-theme', isDark ? 'dark' : 'light');
+            } catch (err) {
+              /* 忽略儲存限制 */
+            }
+          });
+        }
+
+        /* 2. 手機版導覽選單開合 */
+        var mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        var mobileMenu = document.getElementById('mobileMenu');
+        var menuIconOpen = document.getElementById('menuIconOpen');
+        var menuIconClose = document.getElementById('menuIconClose');
+
+        function setMobileMenuOpen(open) {
+          if (!mobileMenu || !mobileMenuBtn) return;
+          mobileMenu.classList.toggle('hidden', !open);
+          mobileMenuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          if (menuIconOpen) menuIconOpen.classList.toggle('hidden', open);
+          if (menuIconClose) menuIconClose.classList.toggle('hidden', !open);
+        }
+
+        if (mobileMenuBtn) {
+          mobileMenuBtn.addEventListener('click', function () {
+            var isOpen = mobileMenu && !mobileMenu.classList.contains('hidden');
+            setMobileMenuOpen(!isOpen);
+          });
+        }
+
+        document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+          link.addEventListener('click', function () {
+            setMobileMenuOpen(false);
+          });
+        });
+
+        /* 3. 核心服務詳情彈出視窗 */
+        var serviceModal = document.getElementById('serviceModal');
+        var modalBackdrop = document.getElementById('modalBackdrop');
+        var modalCloseBtn = document.getElementById('modalCloseBtn');
+        var modalSecondaryClose = document.getElementById('modalSecondaryClose');
+        var modalInquiryBtn = document.getElementById('modalInquiryBtn');
+        var modalBanner = document.getElementById('modalBanner');
+        var modalArtwork = document.getElementById('modalArtwork');
+        var modalMeta = document.getElementById('modalMeta');
+        var modalTitle = document.getElementById('modalTitle');
+        var modalDesc = document.getElementById('modalDesc');
+        var modalHighlights = document.getElementById('modalHighlights');
+        var modalTags = document.getElementById('modalTags');
+        var topicSelect = document.getElementById('topic');
+
+        function openServiceModal(id) {
+          var item = SERVICE_DETAILS[id];
+          if (!item || !serviceModal) return;
+          activeServiceTopic = item.topicValue || '';
+
+          if (modalMeta) modalMeta.textContent = item.meta;
+          if (modalTitle) modalTitle.textContent = item.title;
+          if (modalDesc) modalDesc.textContent = item.description;
+
+          if (modalBanner && modalArtwork) {
+            modalBanner.className = 'relative h-48 sm:h-56 w-full flex items-center justify-center border-b border-stone-200 dark:border-stone-800 overflow-hidden ' + item.bannerClass;
+            modalArtwork.innerHTML = item.svg;
+            if (item.image) {
+              var realImg = document.createElement('img');
+              realImg.src = resolveAssetSrc(item.image);
+              realImg.alt = item.title;
+              realImg.className = 'absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-500';
+              realImg.onload = function () {
+                realImg.classList.remove('opacity-0');
+                realImg.classList.add('opacity-100');
+              };
+              realImg.onerror = function () {
+                realImg.classList.add('hidden');
+              };
+              modalArtwork.appendChild(realImg);
+            }
+          }
+
+          if (modalHighlights) {
+            modalHighlights.innerHTML = item.highlights.map(function (txt) {
+              return (
+                '<li class="flex items-start gap-2.5">' +
+                '<span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-brass-500 shrink-0"></span>' +
+                '<span>' + txt + '</span></li>'
+              );
+            }).join('');
+          }
+
+          if (modalTags) {
+            modalTags.innerHTML = item.tags.map(function (tag) {
+              return '<span class="px-2.5 py-1 rounded-lg bg-stone-100 dark:bg-stone-800 text-xs text-stone-700 dark:text-stone-300">' + tag + '</span>';
+            }).join('');
+          }
+
+          serviceModal.classList.remove('hidden');
+          document.body.classList.add('overflow-hidden');
+          if (modalCloseBtn) modalCloseBtn.focus();
+        }
+
+        function closeServiceModal() {
+          if (!serviceModal || serviceModal.classList.contains('hidden')) return;
+          serviceModal.classList.add('hidden');
+          document.body.classList.remove('overflow-hidden');
+        }
+
+        document.querySelectorAll('.project-card').forEach(function (card) {
+          var id = card.getAttribute('data-project-id');
+          card.addEventListener('click', function () {
+            openServiceModal(id);
+          });
+          card.addEventListener('keydown', function (event) {
+            if (event.key === 'Enter' || event.key === ' ') {
+              event.preventDefault();
+              openServiceModal(id);
+            }
+          });
+        });
+
+        if (modalBackdrop) modalBackdrop.addEventListener('click', closeServiceModal);
+        if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeServiceModal);
+        if (modalSecondaryClose) modalSecondaryClose.addEventListener('click', closeServiceModal);
+
+        function jumpToInquiry(topicVal) {
+          if (topicSelect && topicVal) topicSelect.value = topicVal;
+          var section = document.getElementById('contact');
+          if (section) section.scrollIntoView({ behavior: 'smooth' });
+          window.setTimeout(function () {
+            var msg = document.getElementById('message');
+            if (msg) msg.focus();
+          }, 420);
+        }
+
+        if (modalInquiryBtn) {
+          modalInquiryBtn.addEventListener('click', function () {
+            closeServiceModal();
+            jumpToInquiry(activeServiceTopic);
+          });
+        }
+
+        /* 4. 成品實績畫廊渲染、篩選、燈箱與本機實拍預覽 */
+        var galleryGrid = document.getElementById('galleryGrid');
+        var filterBtns = document.querySelectorAll('.gallery-filter-btn');
+        var palletInquiryBtn = document.getElementById('palletInquiryBtn');
+        var linePosterBtn = document.getElementById('linePosterBtn');
+        var localPhotoInput = document.getElementById('localPhotoInput');
+        var localPhotoTriggerBtn = document.getElementById('localPhotoTriggerBtn');
+
+        var lightboxModal = document.getElementById('lightboxModal');
+        var lightboxBackdrop = document.getElementById('lightboxBackdrop');
+        var lightboxCloseBtn = document.getElementById('lightboxCloseBtn');
+        var lightboxPrevBtn = document.getElementById('lightboxPrevBtn');
+        var lightboxNextBtn = document.getElementById('lightboxNextBtn');
+        var lightboxArtwork = document.getElementById('lightboxArtwork');
+        var lightboxImg = document.getElementById('lightboxImg');
+        var lightboxMeta = document.getElementById('lightboxMeta');
+        var lightboxTitle = document.getElementById('lightboxTitle');
+        var lightboxDesc = document.getElementById('lightboxDesc');
+        var lightboxInquiryBtn = document.getElementById('lightboxInquiryBtn');
+        var lightboxActiveTopic = 'CNC 精緻雕刻與客製印模';
+
+        function renderLightboxSlide() {
+          var slide = activeLightboxList[activeLightboxIndex];
+          if (!slide) return;
+
+          lightboxActiveTopic = slide.topicValue || 'CNC 精緻雕刻與客製印模';
+          if (lightboxMeta) {
+            var countLabel = activeLightboxList.length > 1 ? ' · ' + (activeLightboxIndex + 1) + ' / ' + activeLightboxList.length : '';
+            lightboxMeta.textContent = slide.categoryLabel + countLabel;
+          }
+          if (lightboxTitle) lightboxTitle.textContent = slide.title;
+          if (lightboxDesc) lightboxDesc.textContent = slide.desc;
+
+          var showNav = activeLightboxList.length > 1;
+          if (lightboxPrevBtn) lightboxPrevBtn.classList.toggle('hidden', !showNav);
+          if (lightboxNextBtn) lightboxNextBtn.classList.toggle('hidden', !showNav);
+
+          if (lightboxArtwork) {
+            lightboxArtwork.innerHTML = buildGallerySvg(slide.id, 'lb');
+          }
+
+          if (lightboxImg) {
+            lightboxImg.classList.remove('opacity-100', 'hidden');
+            lightboxImg.classList.add('opacity-0');
+            lightboxImg.alt = slide.title;
+            lightboxImg.onload = function () {
+              lightboxImg.classList.remove('opacity-0', 'hidden');
+              lightboxImg.classList.add('opacity-100');
+            };
+            lightboxImg.onerror = function () {
+              lightboxImg.classList.add('hidden');
+            };
+            lightboxImg.src = resolveAssetSrc(slide.file);
+          }
+        }
+
+        function openLightbox(itemsList, startIndex) {
+          if (!lightboxModal || !itemsList || !itemsList.length) return;
+          activeLightboxList = itemsList;
+          activeLightboxIndex = startIndex || 0;
+          renderLightboxSlide();
+          lightboxModal.classList.remove('hidden');
+          document.body.classList.add('overflow-hidden');
+          if (lightboxCloseBtn) lightboxCloseBtn.focus();
+        }
+
+        function closeLightbox() {
+          if (!lightboxModal || lightboxModal.classList.contains('hidden')) return;
+          lightboxModal.classList.add('hidden');
+          document.body.classList.remove('overflow-hidden');
+        }
+
+        function stepLightbox(delta) {
+          if (activeLightboxList.length <= 1) return;
+          activeLightboxIndex = (activeLightboxIndex + delta + activeLightboxList.length) % activeLightboxList.length;
+          renderLightboxSlide();
+        }
+
+        /* 支援手機在燈箱區域左右滑動切換照片 */
+        var touchStartX = 0;
+        if (lightboxModal) {
+          lightboxModal.addEventListener('touchstart', function (e) {
+            if (e.changedTouches && e.changedTouches.length) {
+              touchStartX = e.changedTouches[0].clientX;
+            }
+          }, { passive: true });
+
+          lightboxModal.addEventListener('touchend', function (e) {
+            if (!e.changedTouches || !e.changedTouches.length) return;
+            var diffX = e.changedTouches[0].clientX - touchStartX;
+            if (Math.abs(diffX) > 48) {
+              stepLightbox(diffX < 0 ? 1 : -1);
+            }
+          }, { passive: true });
+        }
+
+        function renderGallery(filterValue) {
+          if (!galleryGrid) return;
+          currentFilter = filterValue || 'all';
+          var filtered = currentFilter === 'all'
+            ? GALLERY_ITEMS
+            : GALLERY_ITEMS.filter(function (entry) { return entry.category === currentFilter; });
+
+          galleryGrid.innerHTML = '';
+
+          filtered.forEach(function (entry, idx) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'group flex flex-col text-left rounded-2xl border border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-900 overflow-hidden hover:border-brass-400 dark:hover:border-brass-500/70 hover:-translate-y-1 transition-all duration-300 shadow-sm hover:shadow-md focus:outline-none focus:ring-2 focus:ring-brass-400';
+            btn.setAttribute('aria-label', '放大檢視成品：' + entry.title);
+
+            var mediaWrap = document.createElement('div');
+            mediaWrap.className = 'relative aspect-[4/3] w-full overflow-hidden bg-stone-200 dark:bg-stone-800';
+
+            /* 預設精緻成品向量示意圖 */
+            var artBox = document.createElement('div');
+            artBox.className = 'absolute inset-0 transition-transform duration-500 group-hover:scale-105';
+            artBox.innerHTML = buildGallerySvg(entry.id, 'grid');
+            mediaWrap.appendChild(artBox);
+
+            /* 實拍原圖自動無縫覆蓋層 */
+            var img = document.createElement('img');
+            img.alt = entry.title + ' - ' + entry.desc;
+            img.loading = 'lazy';
+            img.dataset.assetName = entry.file;
+            img.className = 'local-asset-img absolute inset-0 w-full h-full object-cover opacity-0 transition-all duration-500 group-hover:scale-105';
+            img.onload = function () {
+              img.classList.remove('opacity-0', 'hidden');
+              img.classList.add('opacity-100');
+            };
+            img.onerror = function () {
+              img.classList.add('hidden');
+            };
+            img.src = resolveAssetSrc(entry.file);
+            mediaWrap.appendChild(img);
+
+            /* 左上角分類標籤 */
+            var badge = document.createElement('span');
+            badge.className = 'absolute top-2.5 left-2.5 z-10 px-2.5 py-0.5 rounded-full text-[10px] font-medium bg-white/95 dark:bg-stone-950/85 text-stone-800 dark:text-stone-100 backdrop-blur-sm border border-stone-200/70 dark:border-stone-700/70 shadow-sm';
+            badge.textContent = entry.categoryLabel;
+            mediaWrap.appendChild(badge);
+
+            /* 底部說明區 */
+            var meta = document.createElement('div');
+            meta.className = 'p-4 flex flex-col flex-1';
+            var titleEl = document.createElement('p');
+            titleEl.className = 'text-sm font-semibold text-stone-900 dark:text-stone-100 truncate group-hover:text-brass-600 dark:group-hover:text-brass-300 transition-colors';
+            titleEl.textContent = entry.title;
+            var descEl = document.createElement('p');
+            descEl.className = 'mt-1.5 text-xs leading-relaxed text-stone-500 dark:text-stone-400 line-clamp-2';
+            descEl.textContent = entry.desc;
+            meta.appendChild(titleEl);
+            meta.appendChild(descEl);
+
+            btn.appendChild(mediaWrap);
+            btn.appendChild(meta);
+            btn.addEventListener('click', function () {
+              openLightbox(filtered, idx);
+            });
+
+            galleryGrid.appendChild(btn);
+          });
+        }
+
+        filterBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var nextFilter = btn.getAttribute('data-filter') || 'all';
+            filterBtns.forEach(function (other) {
+              var active = other === btn;
+              other.className = active
+                ? 'gallery-filter-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-stone-900 text-stone-50 dark:bg-stone-100 dark:text-stone-900 transition-colors'
+                : 'gallery-filter-btn px-3.5 py-2 rounded-xl text-xs font-medium border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-900 text-stone-600 dark:text-stone-300 hover:border-stone-400 dark:hover:border-stone-500 transition-colors';
+            });
+            renderGallery(nextFilter);
+          });
+        });
+
+        renderGallery('all');
+
+        if (palletInquiryBtn) {
+          palletInquiryBtn.addEventListener('click', function () {
+            jumpToInquiry('出口棧板專用高功率印模');
+          });
+        }
+
+        /* 出口棧板高功率烙印模：影片載入偵測、本機預覽與放大檢視 */
+        var palletDemoVideo = document.getElementById('palletDemoVideo');
+        var palletFallbackStage = document.getElementById('palletFallbackStage');
+        var localVideoInput = document.getElementById('localVideoInput');
+        var localVideoTriggerBtn = document.getElementById('localVideoTriggerBtn');
+        var palletVideoZoomBtn = document.getElementById('palletVideoZoomBtn');
+        var palletSectionInquiryBtn = document.getElementById('palletSectionInquiryBtn');
+
+        var PALLET_SHOWCASE_ITEM = {
+          id: 'line-poster',
+          file: '1739432305109.jpg',
+          categoryLabel: '工業熱銷專案',
+          title: '出口棧板專用高功率烙印模（TW-KH063 HT）',
+          desc: '厚實黃銅深雕模仁搭配高功率供熱，適合外銷木棧板檢疫標章連續壓印。',
+          topicValue: '出口棧板專用高功率印模',
+        };
+
+        if (palletDemoVideo) {
+          palletDemoVideo.addEventListener('loadeddata', function () {
+            palletDemoVideo.classList.remove('hidden');
+            if (palletFallbackStage) palletFallbackStage.classList.add('hidden');
+          });
+          palletDemoVideo.addEventListener('error', function () {
+            palletDemoVideo.classList.add('hidden');
+            if (palletFallbackStage) palletFallbackStage.classList.remove('hidden');
+          });
+        }
+
+        if (localVideoTriggerBtn && localVideoInput) {
+          localVideoTriggerBtn.addEventListener('click', function () {
+            localVideoInput.click();
+          });
+          localVideoInput.addEventListener('change', function () {
+            var files = localVideoInput.files;
+            if (!files || !files.length || !palletDemoVideo) return;
+            try {
+              var videoUrl = URL.createObjectURL(files[0]);
+              palletDemoVideo.src = videoUrl;
+              palletDemoVideo.classList.remove('hidden');
+              if (palletFallbackStage) palletFallbackStage.classList.add('hidden');
+              palletDemoVideo.play().catch(function () {});
+              showToast('已載入本機影片預覽：' + files[0].name);
+            } catch (err) {
+              showToast('無法在目前環境載入本機影片，請將 MP4 放於同資料夾開啟。');
+            }
+          });
+        }
+
+        if (palletVideoZoomBtn) {
+          palletVideoZoomBtn.addEventListener('click', function () {
+            openLightbox([PALLET_SHOWCASE_ITEM], 0);
+          });
+        }
+
+        if (palletSectionInquiryBtn) {
+          palletSectionInquiryBtn.addEventListener('click', function () {
+            jumpToInquiry('出口棧板專用高功率印模');
+          });
+        }
+
+        if (linePosterBtn) {
+          linePosterBtn.addEventListener('click', function () {
+            openLightbox([LINE_POSTER_ITEM], 0);
+          });
+        }
+
+        if (lightboxBackdrop) lightboxBackdrop.addEventListener('click', closeLightbox);
+        if (lightboxCloseBtn) lightboxCloseBtn.addEventListener('click', closeLightbox);
+        if (lightboxPrevBtn) lightboxPrevBtn.addEventListener('click', function () { stepLightbox(-1); });
+        if (lightboxNextBtn) lightboxNextBtn.addEventListener('click', function () { stepLightbox(1); });
+
+        if (lightboxInquiryBtn) {
+          lightboxInquiryBtn.addEventListener('click', function () {
+            closeLightbox();
+            jumpToInquiry(lightboxActiveTopic);
+          });
+        }
+
+        /* 選取本機圖片即時套用覆蓋（安全比對 dataset.assetName） */
+        if (localPhotoTriggerBtn && localPhotoInput) {
+          localPhotoTriggerBtn.addEventListener('click', function () {
+            localPhotoInput.click();
+          });
+
+          localPhotoInput.addEventListener('change', function () {
+            var files = localPhotoInput.files;
+            if (!files || !files.length) return;
+            var matched = 0;
+
+            try {
+              for (var i = 0; i < files.length; i++) {
+                var file = files[i];
+                if (!file || !file.name) continue;
+                if (localPreviewMap[file.name]) {
+                  try { URL.revokeObjectURL(localPreviewMap[file.name]); } catch (err) {}
+                }
+                var url = URL.createObjectURL(file);
+                localPreviewMap[file.name] = url;
+
+                var allImgs = document.querySelectorAll('img.local-asset-img');
+                var hit = false;
+                for (var j = 0; j < allImgs.length; j++) {
+                  if (allImgs[j].dataset.assetName === file.name) {
+                    allImgs[j].src = url;
+                    allImgs[j].classList.remove('hidden', 'opacity-0');
+                    allImgs[j].classList.add('opacity-100');
+                    hit = true;
+                  }
+                }
+                if (hit) matched++;
+              }
+              renderGallery(currentFilter);
+              if (matched > 0) {
+                showToast('已套用 ' + matched + ' 張實拍照片！');
+              } else {
+                showToast('檔名與預設清單未相符，請維持原始檔名再試一次。');
+              }
+            } catch (err) {
+              showToast('目前瀏覽環境限制即時讀檔，請將圖片與 HTML 放於同一資料夾開啟。');
+            }
+          });
+        }
+
+        /* 鍵盤全域快捷鍵 */
+        document.addEventListener('keydown', function (event) {
+          if (event.key === 'Escape') {
+            closeServiceModal();
+            closeLightbox();
+            setMobileMenuOpen(false);
+          } else if (lightboxModal && !lightboxModal.classList.contains('hidden')) {
+            if (event.key === 'ArrowLeft') stepLightbox(-1);
+            if (event.key === 'ArrowRight') stepLightbox(1);
+          }
+        });
+
+        /* 5. 一鍵複製 Email 與 LINE ID */
+        var copyEmailBtn = document.getElementById('copyEmailBtn');
+        var copyLineBtn = document.getElementById('copyLineBtn');
+
+        if (copyEmailBtn) {
+          copyEmailBtn.addEventListener('click', function () {
+            copyText('rogerkuo0419@gmail.com', 'Email');
+          });
+        }
+
+        if (copyLineBtn) {
+          copyLineBtn.addEventListener('click', function () {
+            copyText('roger1356', 'LINE ID');
+          });
+        }
+
+        /* 6. 聯絡表單驗證、模擬送出與 mailto 草稿啟動 */
+        var contactForm = document.getElementById('contactForm');
+        var formFeedback = document.getElementById('formFeedback');
+        var submitBtn = document.getElementById('submitBtn');
+        var submitBtnText = document.getElementById('submitBtnText');
+        var mailtoDraftBtn = document.getElementById('mailtoDraftBtn');
+
+        function setFeedback(type, message) {
+          if (!formFeedback) return;
+          formFeedback.className = 'rounded-xl px-4 py-3 text-xs sm:text-sm leading-relaxed border ' + (
+            type === 'error'
+              ? 'bg-rose-50 dark:bg-rose-950/50 border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-200'
+              : 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200'
+          );
+          formFeedback.textContent = message;
+          formFeedback.classList.remove('hidden');
+        }
+
+        function buildInquiryDraft() {
+          var name = (document.getElementById('senderName').value || '').trim();
+          var phone = (document.getElementById('senderPhone').value || '').trim();
+          var email = (document.getElementById('senderEmail').value || '').trim();
+          var topic = (document.getElementById('topic').value || '').trim();
+          var message = (document.getElementById('message').value || '').trim();
+          return { name: name, phone: phone, email: email, topic: topic, message: message };
+        }
+
+        if (contactForm) {
+          contactForm.addEventListener('submit', function (event) {
+            event.preventDefault();
+            var d = buildInquiryDraft();
+
+            if (!d.name) {
+              setFeedback('error', '請填寫您的姓名或公司名稱。');
+              document.getElementById('senderName').focus();
+              return;
+            }
+            if (!d.phone) {
+              setFeedback('error', '請填寫聯絡電話或 LINE ID，方便我們與您聯繫。');
+              document.getElementById('senderPhone').focus();
+              return;
+            }
+            if (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) {
+              setFeedback('error', '電子郵件格式看起來有誤，請重新確認。');
+              document.getElementById('senderEmail').focus();
+              return;
+            }
+            if (d.message.length < 5) {
+              setFeedback('error', '請簡單說明您的加工或客製需求（至少 5 個字）。');
+              document.getElementById('message').focus();
+              return;
+            }
+
+            if (submitBtn) submitBtn.disabled = true;
+            if (submitBtnText) submitBtnText.textContent = '資料整理中...';
+
+            window.setTimeout(function () {
+              setFeedback(
+                'success',
+                '已收到您的詢價摘要（項目：' + d.topic + '）。因本頁為前端展示版，若要立即傳圖或加速報價，請同步加 LINE（roger1356）或點擊「改用信箱軟體寄出」！'
+              );
+              showToast('詢價內容驗證完成，歡迎同步透過 LINE 傳圖加快報價。');
+              if (submitBtn) submitBtn.disabled = false;
+              if (submitBtnText) submitBtnText.textContent = '送出詢價需求';
+            }, 650);
+          });
+        }
+
+        if (mailtoDraftBtn) {
+          mailtoDraftBtn.addEventListener('click', function () {
+            var d = buildInquiryDraft();
+            var subject = encodeURIComponent('[官網詢價] ' + (d.topic || '合作洽詢') + (d.name ? ' - ' + d.name : ''));
+            var body = encodeURIComponent(
+              '嵩達精密有限公司 您好：\n\n' +
+              '姓名／公司：' + (d.name || '') + '\n' +
+              '聯絡電話／LINE：' + (d.phone || '') + '\n' +
+              '回覆信箱：' + (d.email || '') + '\n' +
+              '洽詢項目：' + (d.topic || '') + '\n\n' +
+              '需求說明：\n' + (d.message || '') + '\n'
+            );
+            window.location.href = 'mailto:rogerkuo0419@gmail.com?subject=' + subject + '&body=' + body;
+            showToast('已開啟系統信箱草稿，確認內容即可寄出！');
+          });
+        }
+      }
+
+      /* 確保 DOM 載入完成後啟動腳本 */
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initApp);
+      } else {
+        initApp();
+      }
+    })();
+  </script>
+</body>
+</html>
